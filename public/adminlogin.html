@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Vignan Canteen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-purple: #6a0dad;
+            --dark-purple: #4b0082;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-dark: #333333;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-gray);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .login-container h1 {
+            color: var(--dark-purple);
+            margin-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-purple);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .login-btn:hover {
+            background-color: var(--dark-purple);
+        }
+        #error-message {
+            color: #c62828;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+        
+        /* Loading Screen Styles */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .loading-content {
+            text-align: center;
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .logo-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .logo-image {
+            max-width: 250px;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+        
+        .pulse-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 280px;
+            border: 3px solid var(--primary-purple);
+            border-radius: 50%;
+            opacity: 0;
+            animation: pulse 2s linear infinite;
+        }
+        
+        .pulse-ring:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .pulse-ring:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        .progress-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 280px;
+        }
+        
+        .progress-ring-circle {
+            stroke: var(--primary-purple);
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 880;
+            stroke-dashoffset: 880;
+            animation: progress 2s linear infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes progress {
+            0% {
+                stroke-dashoffset: 880;
+            }
+            50% {
+                stroke-dashoffset: 440;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+        
+        @keyframes logoFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .loading-status {
+            margin-top: 20px;
+            height: 4px;
+            background-color: #f0f0f0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background-color: var(--primary-purple);
+            border-radius: 2px;
+            animation: loadingBar 2s ease-in-out infinite;
+        }
+        
+        @keyframes loadingBar {
+            0% {
+                width: 0%;
+            }
+            50% {
+                width: 70%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>Admin Portal Login</h1>
+        <p>Please enter your admin credentials to continue</p>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="userId">Admin ID</label>
+                <input type="text" id="userId" name="userId" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+            <p id="error-message" style="display: none;"></p>
+        </form>
+    </div>
+
+    <!-- Loading Screen with University Logo -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="logo-container">
+                <!-- Using the university logo from the specified path -->
+                <img src="public/src/logo2-removebg-preview.png" alt="Vignan University Logo" class="logo-image">
+                
+                <!-- Pulsing rings animation -->
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                
+                <!-- Progress ring animation -->
+                <div class="progress-ring">
+                    <svg viewBox="0 0 280 280">
+                        <circle class="progress-ring-circle" cx="140" cy="140" r="140" />
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Minimal progress indicator -->
+            <div class="loading-status">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Show loading screen
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.classList.add('active');
+            
+            const form = e.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            // Hardcode the role to 'admin' for this form submission
+            data.role = 'admin'; 
+            
+            const errorMessage = document.getElementById('error-message');
+
+            try {
+                // Simulate API delay for demonstration
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                // Hide loading screen
+                loadingOverlay.classList.remove('active');
+                
+                if (response.ok) {
+                    // On successful login, redirect to the destination provided by the server (e.g., '/admin')
+                    window.location.href = result.destination || '/admin';
+                } else {
+                    errorMessage.textContent = result.message || 'An error occurred.';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                // Hide loading screen
+                loadingOverlay.classList.remove('active');
+                
+                errorMessage.textContent = 'Could not connect to the server.';
+                errorMessage.style.display = 'block';
+            }
+        });
+        
+        // Handle image loading error
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoImage = document.querySelector('.logo-image');
+            
+            logoImage.onerror = function() {
+                // If the image fails to load, use a simple placeholder with color
+                logoImage.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='150' viewBox='0 0 250 150'%3E%3Crect width='250' height='150' fill='%236a0dad'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3EVIGNAN%3C/text%3E%3C/svg%3E";
+            };
+        });
+    </script>
+</body>
+</html>

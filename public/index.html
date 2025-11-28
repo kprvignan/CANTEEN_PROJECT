@@ -1,0 +1,3618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vignan University Canteen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://placehold.co/32x32/4b0082/FFFFFF?text=VU" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Base Styles & Variables --- */
+        :root {
+            --primary-purple: #6a0dad;
+            --dark-purple: #4b0082;
+            --light-purple: #9370DB;
+            --accent-purple: #8a2be2;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-gray: #e9ecef;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --success: #28a745;
+            --danger: #dc3545;
+            
+            /* Theme-specific variables */
+            --bg-primary: var(--light-gray);
+            --bg-secondary: var(--white);
+            --bg-card: var(--light-gray);
+            --bg-footer: var(--dark-purple);
+            --text-primary: var(--text-dark);
+            --text-secondary: var(--text-light);
+            --text-heading: var(--dark-purple);
+            --border-color: var(--dark-gray);
+            --shadow-color: rgba(0, 0, 0, 0.08);
+        }
+
+        body.dark-mode {
+            --primary-purple: #7e3ff2;
+            --dark-purple: #6a0dad;
+            --light-purple: #9370DB;
+            --accent-purple: #a45eff;
+
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --bg-card: #2a2a2a;
+            --bg-footer: #1e1e1e;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --text-heading: var(--accent-purple);
+            --border-color: #333333;
+            --shadow-color: rgba(0, 0, 0, 0.25);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1 0 auto;
+        }
+
+        /* ===== DESKTOP STYLES ===== */
+        @media (min-width: 769px) {
+            body {
+                font-size: 16px;
+            }
+            
+            /* --- Header --- */
+            header {
+                background-color: var(--bg-secondary);
+                position: sticky;
+                top: 0;
+                width: 100%;
+                z-index: 1000;
+                padding: 15px 5%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                box-shadow: 0 2px 10px var(--shadow-color);
+                transition: var(--transition);
+            }
+
+            .header-left {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .logo-container {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            
+            .logo-container img {
+                height: 50px;
+            }
+            
+            .header-title h1 {
+                font-size: 1.4rem;
+                font-weight: 700;
+                color: var(--text-heading);
+                transition: var(--transition);
+            }
+            
+            .header-title small {
+                font-size: 0.75rem;
+                color: var(--text-secondary);
+                display: block;
+                transition: var(--transition);
+            }
+
+            .header-toggles {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                padding-left: 10px;
+                border-left: 1px solid var(--border-color);
+            }
+
+            /* --- Theme Toggle & Veg Toggle Styles --- */
+            .toggle-container {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .toggle-label {
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: var(--text-primary);
+                cursor: pointer;
+                transition: var(--transition);
+            }
+            .switch {
+                position: relative;
+                display: inline-block;
+                width: 44px;
+                height: 24px;
+            }
+            .switch input { 
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+            .slider {
+                position: absolute;
+                cursor: pointer;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: #ccc;
+                transition: .4s;
+            }
+            .slider:before {
+                position: absolute;
+                content: "";
+                height: 18px;
+                width: 18px;
+                left: 3px;
+                bottom: 3px;
+                background-color: white;
+                transition: .4s;
+            }
+            input:checked + .slider {
+                background-color: var(--success);
+            }
+            .theme-toggle-input:checked + .slider {
+                background-color: var(--primary-purple);
+            }
+
+            input:checked + .slider:before {
+                transform: translateX(20px);
+            }
+            .slider.round {
+                border-radius: 24px;
+            }
+            .slider.round:before {
+                border-radius: 50%;
+            }
+            /* Theme toggle icons */
+            .theme-toggle-slider:before {
+                content: "\f185"; /* sun icon */
+                font-family: "Font Awesome 6 Free";
+                font-weight: 900;
+                color: #f39c12;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 14px;
+            }
+            .theme-toggle-input:checked + .theme-toggle-slider:before {
+                content: "\f186"; /* moon icon */
+                color: var(--white);
+            }
+
+            .header-right-controls {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .header-buttons {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+            }
+            
+            .header-buttons a { text-decoration: none; }
+            
+            .header-buttons button {
+                background-color: var(--primary-purple);
+                color: var(--white);
+                border: none;
+                padding: 8px 16px;
+                border-radius: 30px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: var(--transition);
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                box-shadow: 0 4px 10px rgba(106, 13, 173, 0.2);
+            }
+            
+            .header-buttons button:hover {
+                background-color: var(--dark-purple);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 15px rgba(75, 0, 130, 0.3);
+            }
+
+            .profile-btn { padding: 4px 12px 4px 4px !important; gap: 8px !important; }
+
+            .profile-photo, .profile-initials {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                border: 2px solid var(--light-purple);
+                object-fit: cover;
+            }
+
+            .profile-initials {
+                background-color: var(--accent-purple);
+                color: var(--white);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+            }
+            
+            .hamburger-btn {
+                display: none;
+            }
+            
+            /* --- Sidebar (Mobile Nav) - Hidden on Desktop --- */
+            .sidebar-overlay, .sidebar {
+                display: none;
+            }
+
+            /* --- Centered Notification Panel --- */
+            .notification-panel {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0.9);
+                width: 90%;
+                max-width: 500px;
+                max-height: 70vh;
+                background-color: var(--bg-secondary);
+                border-radius: var(--border-radius);
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+                z-index: 2001;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+                border: 1px solid var(--border-color);
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .notification-panel.open {
+                opacity: 1;
+                visibility: visible;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            .notification-panel-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px;
+                border-bottom: 1px solid var(--border-color);
+                background-color: var(--primary-purple);
+                color: white;
+            }
+
+            .notification-panel-header h3 {
+                margin: 0;
+                font-size: 1.3rem;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .notification-panel-close {
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.6rem;
+                cursor: pointer;
+                width: 36px;
+                height: 36px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                transition: background-color 0.2s;
+            }
+
+            .notification-panel-close:hover {
+                background-color: rgba(255, 255, 255, 0.2);
+            }
+
+            .notification-panel-body {
+                flex: 1;
+                overflow-y: auto;
+                padding: 0;
+            }
+
+            .notification-panel-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .notification-panel-item {
+                padding: 16px 20px;
+                border-bottom: 1px solid var(--border-color);
+                transition: background-color 0.3s;
+                display: flex;
+                gap: 12px;
+                cursor: pointer;
+            }
+
+            .notification-panel-item:last-child {
+                border-bottom: none;
+            }
+
+            .notification-panel-item:hover {
+                background-color: var(--dark-gray);
+            }
+
+            body.dark-mode .notification-panel-item:hover {
+                background-color: var(--border-color);
+            }
+
+            .notification-panel-item.unread {
+                background-color: rgba(106, 13, 173, 0.05);
+                border-left: 4px solid var(--primary-purple);
+            }
+
+            body.dark-mode .notification-panel-item.unread {
+                background-color: rgba(126, 63, 242, 0.1);
+            }
+
+            .notification-panel-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background-color: var(--primary-purple);
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                font-size: 0.9rem;
+            }
+
+            .notification-panel-content {
+                flex: 1;
+            }
+
+            .notification-panel-title {
+                font-weight: 600;
+                margin-bottom: 4px;
+                color: var(--text-heading);
+                font-size: 0.95rem;
+            }
+
+            .notification-panel-message {
+                color: var(--text-secondary);
+                margin-bottom: 6px;
+                line-height: 1.4;
+                font-size: 0.85rem;
+            }
+
+            .notification-panel-time {
+                font-size: 0.75rem;
+                color: var(--text-secondary);
+            }
+
+            .notification-panel-empty {
+                padding: 50px 30px;
+                text-align: center;
+                color: var(--text-secondary);
+            }
+
+            .notification-panel-empty i {
+                font-size: 2.5rem;
+                margin-bottom: 15px;
+                color: var(--light-purple);
+                opacity: 0.7;
+            }
+
+            .notification-panel-empty h4 {
+                margin-bottom: 8px;
+                color: var(--text-heading);
+                font-size: 1.1rem;
+            }
+
+            .notification-panel-empty p {
+                font-size: 0.9rem;
+            }
+
+            .notification-panel-footer {
+                padding: 15px 20px;
+                border-top: 1px solid var(--border-color);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background-color: var(--bg-primary);
+            }
+
+            .notification-panel-view-all {
+                background: var(--primary-purple);
+                color: white;
+                border: none;
+                padding: 8px 15px;
+                border-radius: 6px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: var(--transition);
+                font-size: 0.85rem;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .notification-panel-view-all:hover {
+                background: var(--dark-purple);
+            }
+
+            .notification-panel-mark-read {
+                background: none;
+                border: none;
+                color: var(--primary-purple);
+                font-weight: 600;
+                cursor: pointer;
+                transition: var(--transition);
+                font-size: 0.85rem;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .notification-panel-mark-read:hover {
+                color: var(--dark-purple);
+            }
+
+            /* --- Canteen Status Banner --- */
+            .status-banner {
+                padding: 12px;
+                text-align: center;
+                font-size: 1.1rem;
+                font-weight: 600;
+                transition: background-color 0.3s ease, color 0.3s ease;
+            }
+            .status-banner.open { background-color: #e8f5e9; color: #2e7d32; }
+            .status-banner.closed { background-color: #ffebee; color: #c62828; }
+            body.dark-mode .status-banner.open { background-color: #1c3b1e; color: #66bb6a; }
+            body.dark-mode .status-banner.closed { background-color: #3e191c; color: #ef5350; }
+
+            #status-text::before {
+                content: '';
+                display: inline-block;
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                margin-right: 10px;
+                vertical-align: middle;
+                animation: pulse 2s infinite;
+            }
+            .status-banner.open #status-text::before { background-color: #4caf50; }
+            .status-banner.closed #status-text::before { background-color: #f44336; animation: none; }
+            .status-banner small { display: block; font-size: 0.85rem; font-weight: 400; margin-top: 4px; }
+
+            @keyframes pulse {
+                0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+                70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+                100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+            }
+
+            /* --- General Section Styles --- */
+            .section {
+                background-color: var(--bg-secondary);
+                border-radius: var(--border-radius);
+                padding: 35px;
+                margin: 30px 0;
+                box-shadow: 0 5px 15px var(--shadow-color);
+                transition: var(--transition);
+            }
+
+            .section-title {
+                text-align: center;
+                margin-bottom: 30px;
+                color: var(--text-heading);
+                font-size: 2rem;
+                font-weight: 700;
+                position: relative;
+                padding-bottom: 15px;
+                transition: var(--transition);
+            }
+            
+            .section-title::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 70px;
+                height: 4px;
+                background-color: var(--primary-purple);
+                border-radius: 2px;
+                transition: var(--transition);
+            }
+
+            /* --- Hero Section --- */
+            .hero {
+                text-align: center;
+                padding: 60px 20px;
+                background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://thumbs.dreamstime.com/b/unhealthy-fast-food-delivery-menu-featuring-assorted-burgers-cheeseburgers-nuggets-french-fries-soda-high-calorie-low-356045884.jpg') center/cover no-repeat;
+                border-radius: var(--border-radius);                                 
+                margin-top: 30px;
+            }
+            body.dark-mode .hero {
+                background: linear-gradient(rgba(18, 18, 18, 0.85), rgba(18, 18, 18, 0.85)), url('https://thumbs.dreamstime.com/b/unhealthy-fast-food-delivery-menu-featuring-assorted-burgers-cheeseburgers-nuggets-french-fries-soda-high-calorie-low-356045884.jpg') center/cover no-repeat;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                color: var(--text-heading);
+                margin-bottom: 15px;
+            }
+
+            .hero p {
+                font-size: 1.15rem;
+                color: var(--text-secondary);
+                max-width: 700px;
+                margin: 0 auto 25px auto;
+            }
+
+            .hero .menu-links a {
+                color: var(--primary-purple);
+                text-decoration: none;
+                font-weight: 600;
+                margin: 0 10px;
+                padding: 10px 20px;
+                border-radius: 30px;
+                border: 2px solid var(--primary-purple);
+                transition: var(--transition);
+                display: inline-block;
+                background-color: var(--bg-secondary);
+            }
+            
+            .hero .menu-links a:hover {
+                background-color: var(--primary-purple);
+                color: var(--white);
+                transform: translateY(-3px);
+            }
+
+            /* --- Today's Specials & Recommendations Section --- */
+            .specials-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 25px;
+            }
+            .special-card {
+                background: var(--bg-card);
+                border-radius: var(--border-radius);
+                overflow: hidden;
+                box-shadow: 0 4px 10px var(--shadow-color);
+                transition: var(--transition);
+                border: 1px solid var(--border-color);
+                position: relative;
+            }
+            .special-card.item-hidden {
+                display: none;
+            }
+            .special-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 12px 20px var(--shadow-color);
+            }
+            .special-card .badge {
+                position: absolute;
+                top: 15px;
+                left: 15px;
+                background: var(--accent-purple);
+                color: white;
+                padding: 4px 12px;
+                border-radius: 20px;
+                font-size: 0.8rem;
+                font-weight: 600;
+                z-index: 2;
+            }
+            .special-card-img {
+                height: 200px;
+                overflow: hidden;
+            }
+            .special-card-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.4s ease;
+            }
+            .special-card:hover .special-card-img img {
+                transform: scale(1.05);
+            }
+            .special-card-content {
+                padding: 20px;
+            }
+            .special-card-content h3 {
+                color: var(--text-heading);
+                margin-bottom: 8px;
+                font-size: 1.25rem;
+            }
+            .special-card-content p {
+                color: var(--text-secondary);
+                font-size: 0.95rem;
+                margin-bottom: 15px;
+            }
+            .special-card-footer {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .price {
+                font-weight: 700;
+                font-size: 1.2rem;
+                color: var(--primary-purple);
+            }
+            .order-now-btn {
+                background: var(--primary-purple);
+                color: white;
+                border: none;
+                padding: 8px 15px;
+                border-radius: 20px;
+                cursor: pointer;
+                transition: var(--transition);
+                font-weight: 600;
+            }
+            .order-now-btn:hover {
+                background: var(--dark-purple);
+            }
+            
+            /* --- Live Order Queue --- */
+            .live-info-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+                align-items: start;
+            }
+
+            .order-queue-container {
+                background: linear-gradient(135deg, rgba(75, 0, 130, 0.03), rgba(106, 13, 173, 0.05));
+                border: 1px solid var(--border-color);
+                border-radius: var(--border-radius);
+                padding: 25px;
+                transition: var(--transition);
+            }
+            body.dark-mode .order-queue-container {
+                background: linear-gradient(135deg, rgba(126, 63, 242, 0.05), rgba(164, 94, 255, 0.1));
+            }
+
+            .order-queue-container h3 {
+                font-size: 1.4rem;
+                margin-bottom: 20px;
+                border-bottom: 2px solid var(--border-color);
+                padding-bottom: 10px;
+                color: var(--text-heading);
+                text-align: center;
+                transition: var(--transition);
+            }
+            #orderQueueList {
+                list-style: none;
+                max-height: 300px;
+                overflow-y: auto;
+                padding-right: 10px;
+            }
+            .queue-item {
+                padding: 15px 5px;
+                border-bottom: 1px solid var(--border-color);
+                opacity: 0;
+                animation: fadeIn 0.5s forwards;
+                transition: var(--transition);
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .queue-item:last-child { border-bottom: none; }
+            .queue-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+            .order-id { font-weight: 600; }
+            .order-status {
+                font-weight: 500; padding: 3px 10px; border-radius: 20px; font-size: 0.8rem;
+                text-transform: uppercase; letter-spacing: 0.5px; color: var(--white);
+            }
+            .status-preparing { background-color: #f39c12; }
+            .status-ready { background-color: #27ae60; }
+            .progress-bar-container { width: 100%; height: 8px; background-color: rgba(0,0,0,0.1); border-radius: 4px; overflow: hidden; }
+            body.dark-mode .progress-bar-container { background-color: rgba(255,255,255,0.1); }
+            .progress-bar { height: 100%; border-radius: 4px; transition: width 0.5s ease-in-out; }
+            .progress-preparing { width: 50%; background: linear-gradient(90deg, #e67e22, #f39c12); }
+            .progress-ready { width: 100%; background: linear-gradient(90deg, #2ecc71, #27ae60); }
+            
+            .notice-board {
+                background-color: #fffae6;
+                border-left: 5px solid #ff9800;
+                padding: 20px;
+                border-radius: 8px;
+                transition: var(--transition);
+            }
+            body.dark-mode .notice-board {
+                background-color: #332b00;
+                border-left-color: #ffc107;
+            }
+            .notice-board summary {
+                font-weight: 700;
+                color: #a65e00;
+                font-size: 1.2rem;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                transition: var(--transition);
+            }
+            body.dark-mode .notice-board summary {
+                color: #ffc107;
+            }
+            .notice-board p {
+                margin-top: 10px;
+                padding-left: 30px;
+                line-height: 1.7;
+            }
+            
+            /* --- Food Gallery --- */
+            .food-gallery {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 25px;
+            }
+            .food-item {
+                border-radius: var(--border-radius);
+                overflow: hidden;
+                box-shadow: 0 4px 10px var(--shadow-color);
+                transition: var(--transition);
+            }
+            .food-item:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 12px 20px var(--shadow-color);
+            }
+            .food-img-container { height: 200px; overflow: hidden; }
+            .food-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+            .food-item:hover .food-img { transform: scale(1.1); }
+            .food-name { padding: 15px; text-align: center; font-weight: 600; color: var(--text-heading); background: var(--bg-secondary); transition: var(--transition); }
+            
+            /* --- Footer --- */
+            footer {
+                background-color: var(--bg-footer);
+                color: #fff;
+                padding: 3rem 1rem 1.5rem;
+                margin-top: auto;
+                transition: var(--transition);
+            }
+            .footer-container { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; }
+            .footer-column h3 { font-size: 1.2rem; margin-bottom: 1rem; }
+            .footer-links { list-style: none; padding: 0; }
+            .footer-links li { margin-bottom: 0.7rem; }
+            .footer-links a { color: rgba(255,255,255,0.85); text-decoration: none; transition: color 0.3s; }
+            .footer-links a:hover { color: #fff; }
+            .footer-left p { margin-top: 0.5rem; opacity: 0.85; }
+            .footer-bottom { text-align: center; margin-top: 2rem; font-size: 0.9rem; opacity: 0.7; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; }
+
+            /* --- Floating Cart Button --- */
+            .floating-cart-btn {
+                position: fixed;
+                bottom: 25px;
+                right: 25px;
+                background: linear-gradient(to right, var(--primary-purple), var(--accent-purple));
+                color: white;
+                padding: 12px 20px;
+                border-radius: 50px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+                font-weight: 600;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                z-index: 999;
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            .floating-cart-btn:hover {
+                transform: translateY(-3px) scale(1.05);
+                box-shadow: 0 8px 20px rgba(106, 13, 173, 0.4);
+            }
+            .cart-count {
+                background-color: var(--danger);
+                color: white;
+                border-radius: 50%;
+                width: 24px;
+                height: 24px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 0.8rem;
+                font-weight: bold;
+                border: 2px solid white;
+            }
+
+            /* --- Notification Bell --- */
+            .notification-bell {
+                position: relative;
+                background: none !important;
+                box-shadow: none !important;
+                padding: 8px 12px !important;
+                border: none;
+                cursor: pointer;
+            }
+            .notification-bell:hover {
+                background: var(--dark-gray) !important;
+                transform: none !important;
+            }
+            body.dark-mode .notification-bell:hover {
+                background: var(--bg-card) !important;
+            }
+            .notification-bell i {
+                font-size: 1.4rem;
+                color: var(--text-heading);
+            }
+            .notification-badge {
+                position: absolute;
+                top: 2px;
+                right: 2px;
+                background-color: var(--danger);
+                color: white;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                font-size: 0.7rem;
+                font-weight: 700;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border: 2px solid var(--bg-secondary);
+                transition: var(--transition);
+            }
+            
+            /* Enhanced special cards */
+            .special-card .badge {
+                position: absolute;
+                top: 15px;
+                left: 15px;
+                background: linear-gradient(135deg, var(--accent-purple), var(--primary-purple));
+                color: white;
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                z-index: 2;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            }
+
+            .special-card .badge i {
+                font-size: 0.7rem;
+            }
+
+            /* Loading animations */
+            .special-card {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .special-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+                transition: left 0.5s;
+            }
+
+            .special-card:hover::before {
+                left: 100%;
+            }
+
+            /* Diet indicator enhancements */
+            .special-card-content h3 {
+                display: flex;
+                align-items: center;
+            }
+
+            /* Price styling enhancement */
+            .price {
+                font-weight: 700;
+                font-size: 1.3rem;
+                color: var(--primary-purple);
+                background: rgba(106, 13, 173, 0.1);
+                padding: 4px 12px;
+                border-radius: 20px;
+            }
+
+            /* Order button enhancements */
+            .order-now-btn {
+                background: linear-gradient(135deg, var(--primary-purple), var(--accent-purple));
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 25px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                box-shadow: 0 4px 15px rgba(106, 13, 173, 0.3);
+            }
+
+            .order-now-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(106, 13, 173, 0.4);
+                background: linear-gradient(135deg, var(--dark-purple), var(--primary-purple));
+            }
+
+            .order-now-btn:active {
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== MOBILE STYLES ===== */
+        @media (max-width: 768px) {
+            body {
+                font-size: 15px;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            /* --- Header --- */
+            header {
+                background-color: var(--bg-secondary);
+                position: sticky;
+                top: 0;
+                width: 100%;
+                z-index: 1000;
+                padding: 12px 4%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                box-shadow: 0 2px 10px var(--shadow-color);
+                transition: var(--transition);
+            }
+
+            .header-left {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex-shrink: 1;
+                min-width: 0;
+            }
+            
+            .logo-container {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .logo-container img {
+                height: 45px;
+            }
+            
+            .header-title h1 {
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: var(--text-heading);
+                transition: var(--transition);
+            }
+            
+            .header-title small {
+                display: none;
+            }
+
+            .header-toggles {
+                display: none;
+            }
+
+            .header-right-controls {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            
+            .header-buttons {
+                display: none;
+            }
+            
+            .hamburger-btn {
+                display: flex;
+                background: none;
+                border: none;
+                font-size: 1.6rem;
+                color: var(--text-heading);
+                cursor: pointer;
+                width: 44px;
+                height: 44px;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            /* --- Centered Notification Panel for Mobile --- */
+            .notification-panel {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0.9);
+                width: 90%;
+                max-width: 400px;
+                max-height: 80vh;
+                background-color: var(--bg-secondary);
+                border-radius: var(--border-radius);
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+                z-index: 2001;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+                border: 1px solid var(--border-color);
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .notification-panel.open {
+                opacity: 1;
+                visibility: visible;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            .notification-panel-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px;
+                border-bottom: 1px solid var(--border-color);
+                background-color: var(--primary-purple);
+                color: white;
+            }
+
+            .notification-panel-header h3 {
+                margin: 0;
+                font-size: 1.3rem;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .notification-panel-close {
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.8rem;
+                cursor: pointer;
+                width: 36px;
+                height: 36px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                transition: background-color 0.2s;
+            }
+
+            .notification-panel-close:hover {
+                background-color: rgba(255, 255, 255, 0.2);
+            }
+
+            .notification-panel-body {
+                flex: 1;
+                overflow-y: auto;
+                padding: 0;
+            }
+
+            .notification-panel-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .notification-panel-item {
+                padding: 18px 20px;
+                border-bottom: 1px solid var(--border-color);
+                transition: background-color 0.3s;
+                display: flex;
+                gap: 15px;
+            }
+
+            .notification-panel-item:last-child {
+                border-bottom: none;
+            }
+
+            .notification-panel-item:hover {
+                background-color: var(--dark-gray);
+            }
+
+            body.dark-mode .notification-panel-item:hover {
+                background-color: var(--border-color);
+            }
+
+            .notification-panel-item.unread {
+                background-color: rgba(106, 13, 173, 0.05);
+                border-left: 4px solid var(--primary-purple);
+            }
+
+            body.dark-mode .notification-panel-item.unread {
+                background-color: rgba(126, 63, 242, 0.1);
+            }
+
+            .notification-panel-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background-color: var(--primary-purple);
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .notification-panel-content {
+                flex: 1;
+            }
+
+            .notification-panel-title {
+                font-weight: 600;
+                margin-bottom: 5px;
+                color: var(--text-heading);
+                font-size: 1rem;
+            }
+
+            .notification-panel-message {
+                color: var(--text-secondary);
+                margin-bottom: 8px;
+                line-height: 1.5;
+                font-size: 0.9rem;
+            }
+
+            .notification-panel-time {
+                font-size: 0.8rem;
+                color: var(--text-secondary);
+            }
+
+            .notification-panel-empty {
+                padding: 60px 30px;
+                text-align: center;
+                color: var(--text-secondary);
+            }
+
+            .notification-panel-empty i {
+                font-size: 3rem;
+                margin-bottom: 20px;
+                color: var(--light-purple);
+            }
+
+            .notification-panel-empty h4 {
+                margin-bottom: 10px;
+                color: var(--text-heading);
+                font-size: 1.2rem;
+            }
+
+            .notification-panel-empty p {
+                font-size: 0.95rem;
+            }
+
+            .notification-panel-footer {
+                padding: 15px 20px;
+                border-top: 1px solid var(--border-color);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background-color: var(--bg-primary);
+            }
+
+            .notification-panel-view-all {
+                background: var(--primary-purple);
+                color: white;
+                border: none;
+                padding: 10px 15px;
+                border-radius: 6px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: var(--transition);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.9rem;
+            }
+
+            .notification-panel-view-all:hover {
+                background: var(--dark-purple);
+            }
+
+            .notification-panel-mark-read {
+                background: none;
+                border: none;
+                color: var(--primary-purple);
+                font-weight: 600;
+                cursor: pointer;
+                transition: var(--transition);
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .notification-panel-mark-read:hover {
+                color: var(--dark-purple);
+            }
+
+            /* --- Sidebar (Mobile Nav) --- */
+            .sidebar-overlay { 
+                position: fixed; 
+                top: 0; 
+                left: 0; 
+                width: 100%; 
+                height: 100%; 
+                background-color: rgba(0,0,0,0.5); 
+                z-index: 1999; 
+                opacity: 0; 
+                visibility: hidden; 
+                transition: opacity 0.3s ease, visibility 0s 0.3s; 
+            }
+            .sidebar-overlay.open { 
+                opacity: 1; 
+                visibility: visible; 
+                transition: opacity 0.3s ease; 
+            }
+            .sidebar { 
+                position: fixed; 
+                top: 0; 
+                right: -300px; 
+                width: 280px; 
+                height: 100%; 
+                background-color: var(--bg-secondary); 
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1); 
+                z-index: 2000; 
+                transition: right 0.3s ease-in-out, background-color 0.3s; 
+                display: flex; 
+                flex-direction: column; 
+            }
+            .sidebar.open { 
+                right: 0; 
+            }
+            .sidebar-header { 
+                display: flex; 
+                justify-content: space-between; 
+                align-items: center; 
+                padding: 20px; 
+                border-bottom: 1px solid var(--border-color); 
+            }
+            .sidebar-header h3 { 
+                margin: 0; 
+                color: var(--text-heading); 
+                font-size: 1.3rem;
+            }
+            .close-sidebar-btn { 
+                background: none; 
+                border: none; 
+                font-size: 2rem; 
+                color: var(--text-secondary); 
+                cursor: pointer; 
+                line-height: 1; 
+                width: 44px;
+                height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .sidebar-links { 
+                display: flex; 
+                flex-direction: column; 
+                padding: 20px; 
+                gap: 12px; 
+            }
+            .sidebar-links a, .sidebar-links button { 
+                text-decoration: none; 
+                color: var(--text-primary); 
+                background-color: var(--bg-primary); 
+                padding: 15px; 
+                border-radius: var(--border-radius); 
+                font-weight: 500; 
+                display: flex; 
+                align-items: center; 
+                gap: 12px; 
+                transition: var(--transition); 
+                border: none; 
+                width: 100%; 
+                text-align: left; 
+                font-size: 1rem; 
+                min-height: 54px;
+            }
+            .sidebar-links a:hover, .sidebar-links button:hover { 
+                background-color: var(--primary-purple); 
+                color: var(--white); 
+                transform: translateX(5px); 
+            }
+            #sidebarLogoutBtn { 
+                background-color: rgba(220, 53, 69, 0.1); 
+                color: var(--danger); 
+            }
+            #sidebarLogoutBtn:hover { 
+                background-color: var(--danger); 
+                color: var(--white); 
+            }
+            .sidebar-toggles {
+                padding: 20px;
+                border-top: 1px solid var(--border-color);
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            /* --- Canteen Status Banner --- */
+            .status-banner {
+                padding: 12px;
+                text-align: center;
+                font-size: 1rem;
+                font-weight: 600;
+                transition: background-color 0.3s ease, color 0.3s ease;
+            }
+            .status-banner.open { background-color: #e8f5e9; color: #2e7d32; }
+            .status-banner.closed { background-color: #ffebee; color: #c62828; }
+            body.dark-mode .status-banner.open { background-color: #1c3b1e; color: #66bb6a; }
+            body.dark-mode .status-banner.closed { background-color: #3e191c; color: #ef5350; }
+
+            #status-text::before {
+                content: '';
+                display: inline-block;
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                margin-right: 10px;
+                vertical-align: middle;
+                animation: pulse 2s infinite;
+            }
+            .status-banner.open #status-text::before { background-color: #4caf50; }
+            .status-banner.closed #status-text::before { background-color: #f44336; animation: none; }
+            .status-banner small { display: block; font-size: 0.8rem; font-weight: 400; margin-top: 4px; }
+
+            /* --- General Section Styles --- */
+            .section {
+                background-color: var(--bg-secondary);
+                border-radius: var(--border-radius);
+                padding: 25px;
+                margin: 25px 0;
+                box-shadow: 0 5px 15px var(--shadow-color);
+                transition: var(--transition);
+            }
+
+            .section-title {
+                text-align: center;
+                margin-bottom: 25px;
+                color: var(--text-heading);
+                font-size: 1.7rem;
+                font-weight: 700;
+                position: relative;
+                padding-bottom: 15px;
+                transition: var(--transition);
+            }
+            
+            .section-title::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 70px;
+                height: 4px;
+                background-color: var(--primary-purple);
+                border-radius: 2px;
+                transition: var(--transition);
+            }
+
+            /* --- Hero Section --- */
+            .hero {
+                text-align: center;
+                padding: 40px 15px;
+                background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://thumbs.dreamstime.com/b/unhealthy-fast-food-delivery-menu-featuring-assorted-burgers-cheeseburgers-nuggets-french-fries-soda-high-calorie-low-356045884.jpg') center/cover no-repeat;
+                border-radius: var(--border-radius);                                 
+                margin-top: 25px;
+            }
+            body.dark-mode .hero {
+                background: linear-gradient(rgba(18, 18, 18, 0.85), rgba(18, 18, 18, 0.85)), url('https://thumbs.dreamstime.com/b/unhealthy-fast-food-delivery-menu-featuring-assorted-burgers-cheeseburgers-nuggets-french-fries-soda-high-calorie-low-356045884.jpg') center/cover no-repeat;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                color: var(--text-heading);
+                margin-bottom: 15px;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                color: var(--text-secondary);
+                max-width: 700px;
+                margin: 0 auto 25px auto;
+            }
+
+            .hero .menu-links a {
+                color: var(--primary-purple);
+                text-decoration: none;
+                font-weight: 600;
+                margin: 0 10px;
+                padding: 12px 20px;
+                border-radius: 30px;
+                border: 2px solid var(--primary-purple);
+                transition: var(--transition);
+                display: inline-block;
+                background-color: var(--bg-secondary);
+                min-height: 48px;
+                display: inline-flex;
+                align-items: center;
+            }
+            
+            .hero .menu-links a:hover {
+                background-color: var(--primary-purple);
+                color: var(--white);
+                transform: translateY(-3px);
+            }
+
+            /* --- Today's Specials & Recommendations Section --- */
+            .specials-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .special-card {
+                background: var(--bg-card);
+                border-radius: var(--border-radius);
+                overflow: hidden;
+                box-shadow: 0 4px 10px var(--shadow-color);
+                transition: var(--transition);
+                border: 1px solid var(--border-color);
+                position: relative;
+            }
+            .special-card.item-hidden {
+                display: none;
+            }
+            .special-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 15px var(--shadow-color);
+            }
+            .special-card .badge {
+                position: absolute;
+                top: 12px;
+                left: 12px;
+                background: var(--accent-purple);
+                color: white;
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                z-index: 2;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+            .special-card-img {
+                height: 180px;
+                overflow: hidden;
+            }
+            .special-card-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.4s ease;
+            }
+            .special-card:hover .special-card-img img {
+                transform: scale(1.05);
+            }
+            .special-card-content {
+                padding: 18px;
+            }
+            .special-card-content h3 {
+                color: var(--text-heading);
+                margin-bottom: 8px;
+                font-size: 1.2rem;
+                display: flex;
+                align-items: center;
+            }
+            .special-card-content p {
+                color: var(--text-secondary);
+                font-size: 0.9rem;
+                margin-bottom: 15px;
+            }
+            .special-card-footer {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .price {
+                font-weight: 700;
+                font-size: 1.2rem;
+                color: var(--primary-purple);
+                background: rgba(106, 13, 173, 0.1);
+                padding: 4px 12px;
+                border-radius: 20px;
+            }
+            .order-now-btn {
+                background: linear-gradient(135deg, var(--primary-purple), var(--accent-purple));
+                color: white;
+                border: none;
+                padding: 10px 18px;
+                border-radius: 25px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                box-shadow: 0 4px 15px rgba(106, 13, 173, 0.3);
+                min-height: 44px;
+            }
+            .order-now-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(106, 13, 173, 0.4);
+                background: linear-gradient(135deg, var(--dark-purple), var(--primary-purple));
+            }
+            
+            /* --- Live Order Queue --- */
+            .live-info-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 25px;
+                align-items: start;
+            }
+
+            .order-queue-container {
+                background: linear-gradient(135deg, rgba(75, 0, 130, 0.03), rgba(106, 13, 173, 0.05));
+                border: 1px solid var(--border-color);
+                border-radius: var(--border-radius);
+                padding: 20px;
+                transition: var(--transition);
+            }
+            body.dark-mode .order-queue-container {
+                background: linear-gradient(135deg, rgba(126, 63, 242, 0.05), rgba(164, 94, 255, 0.1));
+            }
+
+            .order-queue-container h3 {
+                font-size: 1.3rem;
+                margin-bottom: 18px;
+                border-bottom: 2px solid var(--border-color);
+                padding-bottom: 10px;
+                color: var(--text-heading);
+                text-align: center;
+                transition: var(--transition);
+            }
+            #orderQueueList {
+                list-style: none;
+                max-height: 300px;
+                overflow-y: auto;
+                padding-right: 10px;
+            }
+            .queue-item {
+                padding: 15px 5px;
+                border-bottom: 1px solid var(--border-color);
+                opacity: 0;
+                animation: fadeIn 0.5s forwards;
+                transition: var(--transition);
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .queue-item:last-child { border-bottom: none; }
+            .queue-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+            .order-id { font-weight: 600; font-size: 0.95rem; }
+            .order-status {
+                font-weight: 500; 
+                padding: 4px 10px; 
+                border-radius: 20px; 
+                font-size: 0.75rem;
+                text-transform: uppercase; 
+                letter-spacing: 0.5px; 
+                color: var(--white);
+            }
+            .status-preparing { background-color: #f39c12; }
+            .status-ready { background-color: #27ae60; }
+            .progress-bar-container { width: 100%; height: 8px; background-color: rgba(0,0,0,0.1); border-radius: 4px; overflow: hidden; }
+            body.dark-mode .progress-bar-container { background-color: rgba(255,255,255,0.1); }
+            .progress-bar { height: 100%; border-radius: 4px; transition: width 0.5s ease-in-out; }
+            .progress-preparing { width: 50%; background: linear-gradient(90deg, #e67e22, #f39c12); }
+            .progress-ready { width: 100%; background: linear-gradient(90deg, #2ecc71, #27ae60); }
+            
+            .notice-board {
+                background-color: #fffae6;
+                border-left: 5px solid #ff9800;
+                padding: 18px;
+                border-radius: 8px;
+                transition: var(--transition);
+            }
+            body.dark-mode .notice-board {
+                background-color: #332b00;
+                border-left-color: #ffc107;
+            }
+            .notice-board summary {
+                font-weight: 700;
+                color: #a65e00;
+                font-size: 1.1rem;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                transition: var(--transition);
+            }
+            body.dark-mode .notice-board summary {
+                color: #ffc107;
+            }
+            .notice-board p {
+                margin-top: 10px;
+                padding-left: 30px;
+                line-height: 1.7;
+                font-size: 0.95rem;
+            }
+            
+            /* --- Food Gallery --- */
+            .food-gallery {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .food-item {
+                border-radius: var(--border-radius);
+                overflow: hidden;
+                box-shadow: 0 4px 10px var(--shadow-color);
+                transition: var(--transition);
+            }
+            .food-item:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 15px var(--shadow-color);
+            }
+            .food-img-container { height: 180px; overflow: hidden; }
+            .food-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+            .food-item:hover .food-img { transform: scale(1.1); }
+            .food-name { 
+                padding: 15px; 
+                text-align: center; 
+                font-weight: 600; 
+                color: var(--text-heading); 
+                background: var(--bg-secondary); 
+                transition: var(--transition); 
+                font-size: 1rem;
+            }
+            
+            /* --- Footer --- */
+            footer {
+                background-color: var(--bg-footer);
+                color: #fff;
+                padding: 2.5rem 1rem 1.5rem;
+                margin-top: auto;
+                transition: var(--transition);
+            }
+            .footer-container { 
+                max-width: 1200px; 
+                margin: 0 auto; 
+                display: flex; 
+                flex-direction: column;
+                gap: 1.5rem; 
+                text-align: center;
+            }
+            .footer-column h3 { 
+                font-size: 1.2rem; 
+                margin-bottom: 1rem; 
+            }
+            .footer-links { 
+                list-style: none; 
+                padding: 0; 
+            }
+            .footer-links li { 
+                margin-bottom: 0.7rem; 
+            }
+            .footer-links a { 
+                color: rgba(255,255,255,0.85); 
+                text-decoration: none; 
+                transition: color 0.3s; 
+                font-size: 0.95rem;
+            }
+            .footer-links a:hover { 
+                color: #fff; 
+            }
+            .footer-left p { 
+                margin-top: 0.5rem; 
+                opacity: 0.85; 
+                font-size: 0.95rem;
+            }
+            .footer-bottom { 
+                text-align: center; 
+                margin-top: 2rem; 
+                font-size: 0.85rem; 
+                opacity: 0.7; 
+                border-top: 1px solid rgba(255,255,255,0.1); 
+                padding-top: 1.5rem; 
+            }
+
+            /* --- Floating Cart Button --- */
+            .floating-cart-btn {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: linear-gradient(to right, var(--primary-purple), var(--accent-purple));
+                color: white;
+                padding: 14px 20px;
+                border-radius: 50px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+                font-weight: 600;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                z-index: 999;
+                transition: all 0.3s ease;
+                cursor: pointer;
+                font-size: 0.95rem;
+                min-height: 54px;
+            }
+            .floating-cart-btn:hover {
+                transform: translateY(-3px) scale(1.05);
+                box-shadow: 0 8px 20px rgba(106, 13, 173, 0.4);
+            }
+            .cart-count {
+                background-color: var(--danger);
+                color: white;
+                border-radius: 50%;
+                width: 24px;
+                height: 24px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 0.8rem;
+                font-weight: bold;
+                border: 2px solid white;
+            }
+
+            /* --- Notification Bell --- */
+            .notification-bell {
+                position: relative;
+                background: none !important;
+                box-shadow: none !important;
+                padding: 8px 12px !important;
+                border: none;
+                cursor: pointer;
+                width: 44px;
+                height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .notification-bell:hover {
+                background: var(--dark-gray) !important;
+                transform: none !important;
+            }
+            body.dark-mode .notification-bell:hover {
+                background: var(--bg-card) !important;
+            }
+            .notification-bell i {
+                font-size: 1.3rem;
+                color: var(--text-heading);
+            }
+            .notification-badge {
+                position: absolute;
+                top: 4px;
+                right: 4px;
+                background-color: var(--danger);
+                color: white;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                font-size: 0.7rem;
+                font-weight: 700;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border: 2px solid var(--bg-secondary);
+                transition: var(--transition);
+            }
+            
+            /* Toggle Styles for Mobile */
+            .toggle-container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+            }
+            .toggle-label {
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: var(--text-primary);
+                cursor: pointer;
+                transition: var(--transition);
+            }
+            .switch {
+                position: relative;
+                display: inline-block;
+                width: 44px;
+                height: 24px;
+            }
+            .switch input { 
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+            .slider {
+                position: absolute;
+                cursor: pointer;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: #ccc;
+                transition: .4s;
+            }
+            .slider:before {
+                position: absolute;
+                content: "";
+                height: 18px;
+                width: 18px;
+                left: 3px;
+                bottom: 3px;
+                background-color: white;
+                transition: .4s;
+            }
+            input:checked + .slider {
+                background-color: var(--success);
+            }
+            .theme-toggle-input:checked + .slider {
+                background-color: var(--primary-purple);
+            }
+
+            input:checked + .slider:before {
+                transform: translateX(20px);
+            }
+            .slider.round {
+                border-radius: 24px;
+            }
+            .slider.round:before {
+                border-radius: 50%;
+            }
+            /* Theme toggle icons */
+            .theme-toggle-slider:before {
+                content: "\f185"; /* sun icon */
+                font-family: "Font Awesome 6 Free";
+                font-weight: 900;
+                color: #f39c12;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 12px;
+            }
+            .theme-toggle-input:checked + .theme-toggle-slider:before {
+                content: "\f186"; /* moon icon */
+                color: var(--white);
+            }
+        }
+
+        /* ===== SHARED STYLES (Both Desktop and Mobile) ===== */
+        
+        /* --- Notification Popup Bar (now a Centered Toast) - UPDATED --- */
+        .notification-popup-bar {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            opacity: 0;
+            visibility: hidden;
+            background: var(--primary-purple);
+            color: white;
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 9999;
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, visibility 0s 0.3s, background-color 0.3s;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border-radius: var(--border-radius);
+            max-width: 400px;
+            width: 90%;
+            gap: 15px;
+        }
+        
+        /* Added styles for different notification types */
+        .notification-popup-bar.type-delivered {
+            background: var(--success);
+        }
+        .notification-popup-bar.type-order {
+            background: #f39c12; /* Orange, similar to 'preparing' color */
+        }
+        
+        .notification-popup-bar.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            visibility: visible;
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+        
+        .notification-popup-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-grow: 1;
+        }
+        
+        .notification-popup-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .notification-popup-message {
+            font-weight: 600;
+            flex-grow: 1;
+            line-height: 1.4;
+        }
+        
+        /* REMOVED: .notification-popup-actions styles */
+        
+        .notification-popup-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.2s;
+            border-radius: 50%;
+        }
+        
+        .notification-popup-close:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* --- Notification Modal --- */
+        .notification-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2001;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0s 0.3s;
+        }
+        
+        .notification-modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.3s ease;
+        }
+        
+        .notification-modal {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.9);
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+        
+        .notification-modal-overlay.open .notification-modal {
+            transform: scale(1);
+        }
+        
+        .notification-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--primary-purple);
+            color: white;
+        }
+        
+        .notification-modal-header h3 {
+            margin: 0;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification-modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+            border-radius: 50%;
+        }
+        
+        .notification-modal-close:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .notification-modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0;
+        }
+        
+        .notification-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .notification-item {
+            padding: 18px 25px;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s;
+            display: flex;
+            gap: 15px;
+            position: relative; /* For delete button positioning */
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-item:hover {
+            background-color: var(--dark-gray);
+        }
+        
+        body.dark-mode .notification-item:hover {
+            background-color: var(--border-color);
+        }
+        
+        .notification-item.unread {
+            background-color: rgba(106, 13, 173, 0.05);
+            border-left: 4px solid var(--primary-purple);
+        }
+        
+        body.dark-mode .notification-item.unread {
+            background-color: rgba(126, 63, 242, 0.1);
+        }
+        
+        .notification-item-main {
+            flex-grow: 1;
+            display: flex;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .notification-delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.4rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.2s, background-color 0.2s;
+            line-height: 1;
+        }
+
+        .notification-item:hover .notification-delete-btn {
+            opacity: 1;
+        }
+
+        .notification-delete-btn:hover {
+            background-color: rgba(0,0,0,0.1);
+            color: var(--danger);
+        }
+
+        body.dark-mode .notification-delete-btn:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-purple);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        /* Style for delivered notifications */
+        .notification-icon.type-delivered {
+            background-color: var(--success);
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-heading);
+        }
+        
+        .notification-message {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .notification-time {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .notification-modal-footer {
+            padding: 15px 25px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .mark-all-read-btn, .clear-all-btn {
+            background: var(--primary-purple);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .mark-all-read-btn:hover, .clear-all-btn:hover {
+            background: var(--dark-purple);
+        }
+
+        .clear-all-btn {
+            background-color: var(--danger);
+        }
+        .clear-all-btn:hover {
+            background-color: #a71d2a;
+        }
+        
+        .notification-empty-state {
+            padding: 60px 30px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        
+        .notification-empty-state i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--light-purple);
+        }
+        
+        .notification-empty-state h4 {
+            margin-bottom: 10px;
+            color: var(--text-heading);
+        }
+        
+        /* --- Login Modal --- */
+        .modal-overlay {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 2000;
+            opacity: 0; 
+            visibility: hidden; 
+            transition: opacity 0.3s ease, visibility 0s 0.3s;
+        }
+        .modal-overlay:not(.hidden) { 
+            opacity: 1; 
+            visibility: visible; 
+            transition: opacity 0.3s ease; 
+        }
+        .modal {
+            background-color: var(--bg-secondary); 
+            padding: 30px 35px; 
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2); 
+            text-align: center; 
+            max-width: 400px;
+            width: 90%; 
+            position: relative; 
+            transform: scale(0.9); 
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+        .modal-overlay:not(.hidden) .modal { 
+            transform: scale(1); 
+        }
+        .modal h3 { 
+            color: var(--text-heading); 
+            font-size: 1.5rem; 
+            margin-bottom: 15px; 
+        }
+        .modal p { 
+            color: var(--text-secondary); 
+            margin-bottom: 25px; 
+        }
+        .modal-close {
+            position: absolute; 
+            top: 10px; 
+            right: 15px; 
+            background: none; 
+            border: none; 
+            font-size: 2rem;
+            color: #aaa; 
+            cursor: pointer; 
+            transition: color 0.2s; 
+            line-height: 1;
+        }
+        .modal-close:hover { 
+            color: var(--text-primary); 
+        }
+        .modal-login-btn {
+            background: linear-gradient(to right, var(--primary-purple), var(--accent-purple)); 
+            color: var(--white);
+            border: none; 
+            padding: 12px 30px; 
+            border-radius: 30px; 
+            font-weight: 600; 
+            cursor: pointer;
+            transition: var(--transition); 
+            box-shadow: 0 4px 10px rgba(106, 13, 173, 0.25); 
+            width: 100%;
+        }
+        .modal-login-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 15px rgba(75, 0, 130, 0.3); 
+        }
+        .hidden { 
+            display: none !important; 
+        }
+
+        /* Empty state styling */
+        .no-items-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+            grid-column: 1 / -1;
+        }
+
+        .no-items-message i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .no-items-message h3 {
+            margin-bottom: 10px;
+            color: var(--text-heading);
+        }
+
+        /* Responsive improvements for mobile */
+        @media (max-width: 480px) {
+            .notification-modal {
+                width: 95%;
+                max-height: 85vh;
+            }
+            .notification-item {
+                padding: 15px 20px;
+            }
+            .notification-modal-header {
+                padding: 15px 20px;
+            }
+            .notification-modal-footer {
+                padding: 12px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .mark-all-read-btn, .clear-all-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .special-card .badge {
+                top: 10px;
+                left: 10px;
+                padding: 4px 8px;
+                font-size: 0.7rem;
+            }
+            
+            .price {
+                font-size: 1.1rem;
+            }
+            
+            .order-now-btn {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+            .container {
+                padding: 0 12px;
+            }
+            .section {
+                padding: 20px;
+            }
+            .hero {
+                padding: 30px 12px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .floating-cart-btn {
+                padding: 12px 18px;
+                gap: 8px;
+                font-size: 0.9rem;
+                bottom: 15px;
+                right: 15px;
+                min-height: 50px;
+            }
+            .cart-count {
+                width: 22px;
+                height: 22px;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .header-title h1 {
+                font-size: 1.1rem;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .section-title {
+                font-size: 1.4rem;
+            }
+            .special-card-content h3 {
+                font-size: 1.1rem;
+            }
+            .special-card-content p {
+                font-size: 0.85rem;
+            }
+            .order-queue-container h3, .notice-board summary {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo-container">
+                <a href="/index"><img src="src/logo.jpg" alt="Vignan Logo"></a>
+                <div class="header-title">
+                    <h1>Vignan Canteen</h1>
+                    <small>Fresh, Fast & Flavorful</small>
+                </div>
+            </div>
+            <!-- Toggles Section for Desktop -->
+            <div class="header-toggles">
+                <div class="toggle-container">
+                    <label for="themeToggle" class="toggle-label">Theme</label>
+                    <label class="switch">
+                      <input type="checkbox" id="themeToggle" class="theme-toggle-input">
+                      <span class="slider round theme-toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-container">
+                    <label for="vegToggle" class="toggle-label">Veg Only</label>
+                    <label class="switch">
+                        <input type="checkbox" id="vegToggle" class="veg-toggle-input">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-right-controls">
+            <div class="header-buttons" id="headerButtons"><!-- Desktop buttons loaded by JS --></div>
+            <!-- The notification bell will be dynamically inserted here by JS before the hamburger button -->
+            <button class="hamburger-btn" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+    
+    <!-- Centered Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-panel-header">
+            <h3><i class="fas fa-bell"></i> Notifications</h3>
+            <button class="notification-panel-close" id="notificationPanelCloseBtn">&times;</button>
+        </div>
+        <div class="notification-panel-body">
+            <ul class="notification-panel-list" id="notificationPanelList">
+                <!-- Notifications will be populated by JavaScript -->
+            </ul>
+        </div>
+        <div class="notification-panel-footer">
+            <button class="notification-panel-view-all" id="notificationPanelViewAllBtn">
+                <i class="fas fa-list"></i> View All
+            </button>
+            <button class="notification-panel-mark-read" id="notificationPanelMarkReadBtn">
+                <i class="fas fa-check-double"></i> Mark all as read
+            </button>
+        </div>
+    </div>
+    
+    <!-- Updated Notification Popup Bar (View Button Removed) -->
+    <div class="notification-popup-bar" id="notificationPopupBar">
+        <div class="notification-popup-content">
+            <i class="fas fa-bell notification-popup-icon"></i>
+            <div class="notification-popup-message" id="notificationPopupMessage"></div>
+        </div>
+        <!-- Removed the View button and kept only the close button -->
+        <button class="notification-popup-close" id="notificationPopupCloseBtn">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <!-- Notification Modal -->
+    <div class="notification-modal-overlay" id="notificationModalOverlay">
+        <div class="notification-modal">
+            <div class="notification-modal-header">
+                <h3><i class="fas fa-bell"></i> Notifications</h3>
+                <button class="notification-modal-close" id="notificationModalCloseBtn">&times;</button>
+            </div>
+            <div class="notification-modal-body">
+                <ul class="notification-list" id="notificationList">
+                    <!-- Notifications will be populated by JavaScript -->
+                </ul>
+            </div>
+            <div class="notification-modal-footer">
+                <button class="mark-all-read-btn" id="markAllReadBtn">
+                    <i class="fas fa-check-double"></i> Mark all as read
+                </button>
+                <button class="clear-all-btn" id="clearAllNotifsBtn">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sidebar for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button id="closeSidebarBtn" class="close-sidebar-btn">&times;</button>
+        </div>
+        <div class="sidebar-links" id="sidebarLinks"><!-- Mobile links loaded by JS --></div>
+        <!-- Toggles for Mobile -->
+        <div class="sidebar-toggles">
+             <div class="toggle-container">
+                <label for="themeToggleMobile" class="toggle-label">Theme</label>
+                <label class="switch">
+                  <input type="checkbox" id="themeToggleMobile" class="theme-toggle-input">
+                  <span class="slider round theme-toggle-slider"></span>
+                </label>
+            </div>
+            <div class="toggle-container">
+                <label for="vegToggleMobile" class="toggle-label">Veg Only</label>
+                <label class="switch">
+                    <input type="checkbox" id="vegToggleMobile" class="veg-toggle-input">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <div id="canteen-status-banner" class="status-banner">
+        <span id="status-text">Checking Status...</span>
+        <small id="status-message">Please wait a moment.</small>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Welcome to Your Campus Eatery!</h1>
+            <p>At Vignan Canteen, we're passionate about serving delicious, hygienic, and affordable meals to fuel your day. Explore our diverse menu and enjoy a great dining experience.</p>
+            <div class="menu-links">
+                <a href="src/menu.pdf" target="_blank"><i class="fas fa-file-pdf"></i> View Full Menu</a>
+            </div>
+        </div>
+
+        <!-- Today's Specials Section -->
+        <div class="section">
+            <h2 class="section-title">Today's Specials</h2>
+            <div id="specialsGrid" class="specials-grid">
+                <!-- Specials will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Recommended Items Section -->
+        <div class="section">
+            <h2 class="section-title">Recommendations</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-top: -20px; margin-bottom: 30px;">
+                Based on top orders from our happy customers!
+            </p>
+            <div id="recommendationsGrid" class="specials-grid">
+                <!-- Recommended items will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Live Info Grid -->
+        <div class="section">
+            <div class="live-info-grid">
+                <!-- Live Order Queue -->
+                <div class="order-queue-container">
+                    <h3><i class="fas fa-cogs"></i> Live Order Queue</h3>
+                    <ul id="orderQueueList">
+                        <!-- JS will populate this -->
+                    </ul>
+                </div>
+                <!-- Notice Board -->
+                <div class="notice-board" id="noticeBoardContainer">
+                     <p style="text-align:center;">Loading latest announcements...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Food Offerings -->
+        <div class="section">
+            <h2 class="section-title">Our Delicious Offerings</h2>
+            <div class="food-gallery">
+                <div class="food-item">
+                    <div class="food-img-container"><img src="src/spl/Chicken Biryani.jpg" alt="Biryani" class="food-img"></div>
+                    <div class="food-name">Chicken Biryani</div>
+                </div>
+                <div class="food-item">
+                    <div class="food-img-container"><img src="src/spl/Veg Hakka Noodles.webp" alt="Veg Noodles" class="food-img"></div>
+                    <div class="food-name">Veg Hakka Noodles</div>
+                </div>
+                <div class="food-item">
+                    <div class="food-img-container"><img src="src/spl/Paneer Butter Masala.webp" alt="Paneer Butter Masala" class="food-img"></div>
+                    <div class="food-name">Paneer Butter Masala</div>
+                </div>
+                <div class="food-item">
+                    <div class="food-img-container"><img src="src/spl/Masala Dosa.jpeg" alt="Masala Dosa" class="food-img"></div>
+                    <div class="food-name">Masala Dosa</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Login Modal -->
+    <div id="loginPromptModal" class="modal-overlay hidden">
+        <div class="modal">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <h3>Login Required</h3>
+            <p>Please log in to view the menu and place an order.</p>
+            <a href="/login.html"><button class="modal-login-btn">Login Now</button></a>
+        </div>
+    </div>
+    
+    <!-- Floating Cart Button -->
+    <a id="floatingCartBtn" class="floating-cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span>View Cart</span>
+        <span id="cartItemCount" class="cart-count hidden">0</span>
+    </a>
+            
+        <footer>
+        <div class="footer-container">
+            <div class="footer-left footer-column">
+                <h3>Vignan Canteen</h3>
+                <p>Serving delicious and healthy meals to our students and staff.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Admin Access</h3>
+                <ul class="footer-links">
+                    <li><a href="/adminlogin">Admin Login</a></li>
+                    <li><a href="/employeeLogin">Employee Login</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i>VFSTRH
+Deshmukhi Village,<br> Pochampally (Mandal), Yadadri-Bhuvanagiri District,
+Telangana State.</li>
+                    <li><i class="fas fa-phone"></i> +91 863 234 4700</li>
+                    <li><i class="fas fa-envelope"></i> canteen@vignan.ac.in</li>
+                </ul>
+                <p style="margin-top:8px"><strong>Policies</strong></p>
+                <ul class="footer-links">
+                    <li><a href="/refund">Cancellation &amp; Refund Policy</a></li>
+                    <li><a href="/terms">Terms &amp; Conditions</a></li>
+                    <li><a href="/shipping">Shipping / Delivery Policy</a></li>
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                    <li><a href="/contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Vignan Canteen. All Rights Reserved. Developed By Shravan & Pranav Reddy(TA)</p>
+        </div>
+    </footer>
+
+    <script>
+        
+    document.addEventListener('DOMContentLoaded', function() {
+        const getEl = (id) => document.getElementById(id);
+        
+        // --- Elements ---
+        const headerButtons = getEl('headerButtons');
+        const hamburgerBtn = getEl('hamburgerBtn');
+        const sidebar = getEl('sidebar');
+        const sidebarOverlay = getEl('sidebarOverlay');
+        const closeSidebarBtn = getEl('closeSidebarBtn');
+        const sidebarLinks = getEl('sidebarLinks');
+        const loginPromptModal = getEl('loginPromptModal');
+        const closeModalBtn = getEl('closeModalBtn');
+        const floatingCartBtn = getEl('floatingCartBtn');
+        const cartItemCount = getEl('cartItemCount');
+        const specialsGrid = getEl('specialsGrid');
+        const recommendationsGrid = getEl('recommendationsGrid');
+        
+        // Notification Elements
+        const notificationModalOverlay = getEl('notificationModalOverlay');
+        const notificationModalCloseBtn = getEl('notificationModalCloseBtn');
+        const notificationList = getEl('notificationList');
+        const markAllReadBtn = getEl('markAllReadBtn');
+        const clearAllNotifsBtn = getEl('clearAllNotifsBtn');
+        
+        // Notification Panel Elements
+        const notificationPanel = getEl('notificationPanel');
+        const notificationPanelCloseBtn = getEl('notificationPanelCloseBtn');
+        const notificationPanelList = getEl('notificationPanelList');
+        const notificationPanelViewAllBtn = getEl('notificationPanelViewAllBtn');
+        const notificationPanelMarkReadBtn = getEl('notificationPanelMarkReadBtn');
+        
+        // Notification Popup Elements
+        const notificationPopupBar = getEl('notificationPopupBar');
+        const notificationPopupMessage = getEl('notificationPopupMessage');
+        const notificationPopupCloseBtn = getEl('notificationPopupCloseBtn');
+        
+        // Toggles
+        const themeToggle = getEl('themeToggle');
+        const themeToggleMobile = getEl('themeToggleMobile');
+        const vegToggle = getEl('vegToggle');
+        const vegToggleMobile = getEl('vegToggleMobile');
+        
+        const body = document.body;
+
+        let sessionData = { loggedIn: false };
+        let lastNotificationCount = 0;
+        let notificationTimeout = null;
+        let currentPopupNotification = null;
+        
+        // --- NOTIFICATION PANEL LOGIC ---
+        function openNotificationPanel() {
+            notificationPanel.classList.add('open');
+        }
+        
+        function closeNotificationPanel() {
+            notificationPanel.classList.remove('open');
+        }
+        
+        // --- NOTIFICATION MODAL LOGIC ---
+        function openNotificationModal() {
+            notificationModalOverlay.classList.add('open');
+        }
+        
+        function closeNotificationModal() {
+            notificationModalOverlay.classList.remove('open');
+        }
+        
+        // --- NOTIFICATION POPUP LOGIC ---
+        function showNotificationPopup(title, message, type = 'default', notificationId = null) {
+            const popupIcon = notificationPopupBar.querySelector('.notification-popup-icon');
+
+            notificationPopupMessage.textContent = `${title}: ${message}`;
+            currentPopupNotification = { title, message, type, id: notificationId };
+            
+            // Reset classes before adding new ones
+            notificationPopupBar.className = 'notification-popup-bar'; // Resets all type classes
+            popupIcon.className = 'fas notification-popup-icon'; // Reset icon classes
+
+            // Add new classes based on type
+            popupIcon.classList.add(getNotificationIcon(type));
+            notificationPopupBar.classList.add(`type-${type}`);
+            
+            notificationPopupBar.classList.add('show');
+            
+            // Auto-dismiss after 5 seconds
+            if (notificationTimeout) {
+                clearTimeout(notificationTimeout);
+            }
+            
+            notificationTimeout = setTimeout(() => {
+                hideNotificationPopup();
+            }, 5000);
+        }
+        
+        function hideNotificationPopup() {
+            notificationPopupBar.classList.remove('show');
+            currentPopupNotification = null;
+            if (notificationTimeout) {
+                clearTimeout(notificationTimeout);
+                notificationTimeout = null;
+            }
+        }
+        
+        // --- THEME LOGIC ---
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            body.classList.toggle('dark-mode', isDark);
+            themeToggle.checked = isDark;
+            themeToggleMobile.checked = isDark;
+        }
+
+        function saveThemePreference(theme) {
+            localStorage.setItem('vignanCanteenTheme', theme);
+        }
+
+        function loadThemePreference() {
+            const savedTheme = localStorage.getItem('vignanCanteenTheme');
+            const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else if (systemPrefersDark) {
+                applyTheme('dark');
+            } else {
+                applyTheme('light'); // Default theme
+            }
+        }
+        
+        function handleThemeChange(event) {
+            const newTheme = event.target.checked ? 'dark' : 'light';
+            applyTheme(newTheme);
+            saveThemePreference(newTheme);
+        }
+
+        // --- VEG TOGGLE LOGIC ---
+        function filterSpecials(isVegOnly) {
+            const specialCards = document.querySelectorAll('.special-card');
+            let visibleCount = 0;
+            
+            specialCards.forEach(card => {
+                const dietType = card.dataset.diet;
+                if (isVegOnly && dietType === 'non-veg') {
+                    card.classList.add('item-hidden');
+                } else {
+                    card.classList.remove('item-hidden');
+                    visibleCount++;
+                }
+            });
+
+            // Show message if no items are visible after filtering
+            const containers = document.querySelectorAll('.specials-grid, #recommendationsGrid');
+            containers.forEach(container => {
+                const noItemsMsg = container.querySelector('.no-items-message');
+                
+                if (visibleCount === 0 && container.querySelectorAll('.special-card').length > 0) {
+                    if (!noItemsMsg) {
+                        const message = document.createElement('div');
+                        message.className = 'no-items-message';
+                        message.innerHTML = `
+                            <i class="fas fa-search"></i>
+                            <h3>No ${container.closest('.section').querySelector('.section-title').textContent.includes('Recommendations') ? 'Recommended' : 'Special'} Items Match Your Filter</h3>
+                            <p>Try changing your filter settings to see more options.</p>
+                        `;
+                        container.appendChild(message);
+                    }
+                } else if (noItemsMsg) {
+                    noItemsMsg.remove();
+                }
+            });
+        }
+
+        function handleVegChange(event) {
+            const isChecked = event.target.checked;
+            // Sync the other checkbox
+            if (event.target === vegToggle) {
+                vegToggleMobile.checked = isChecked;
+            } else {
+                vegToggle.checked = isChecked;
+            }
+            filterSpecials(isChecked);
+        }
+
+        // --- CANTEEN STATUS & ANNOUNCEMENTS ---
+        async function fetchCanteenStatus() {
+            const banner = getEl('canteen-status-banner');
+            const statusText = getEl('status-text');
+            const statusMessage = getEl('status-message');
+
+            try {
+                const response = await fetch('/api/public/status');
+                if (!response.ok) throw new Error('Could not fetch status');
+                const data = await response.json();
+                
+                if (data.isOpen) {
+                    banner.classList.add('open');
+                    banner.classList.remove('closed');
+                    statusText.textContent = 'Canteen Status: Open';
+                    statusMessage.textContent = 'Feel free to place your order now!';
+                } else {
+                    banner.classList.add('closed');
+                    banner.classList.remove('open');
+                    statusText.textContent = 'Canteen Status: Closed';
+                    statusMessage.textContent = 'Sorry, we are not accepting orders at this time.';
+                }
+            } catch (error) {
+                console.error('Error fetching canteen status:', error);
+                banner.classList.add('open');
+                banner.classList.remove('closed');
+                statusText.textContent = 'Canteen Status: Open';
+                statusMessage.textContent = 'You can order now! (Could not verify live status)';
+            }
+        }
+
+        async function fetchLatestAnnouncement() {
+            const noticeContainer = getEl('noticeBoardContainer');
+            try {
+                const response = await fetch('/api/public/announcements');
+                if (!response.ok) throw new Error('Could not fetch announcements.');
+                
+                const announcements = await response.json();
+
+                if (announcements.length > 0) {
+                    const latest = announcements[0];
+                    noticeContainer.innerHTML = `
+                        <details open>
+                            <summary><i class="fas fa-bullhorn"></i> Latest Announcement</summary>
+                            <p>${latest.text} <br><small>Posted on: ${new Date(latest.postDate).toLocaleDateString()}</small></p>
+                        </details>`;
+                } else {
+                    noticeContainer.innerHTML = `<p style="text-align: center;">No new announcements at the moment.</p>`;
+                }
+            } catch (error) {
+                console.error('Error fetching announcements:', error);
+                noticeContainer.innerHTML = `<p style="text-align: center;">Could not load announcements.</p>`;
+            }
+        }
+
+        // --- TODAY'S SPECIALS ---
+        async function fetchTodaysSpecials() {
+            if (!specialsGrid) return;
+            specialsGrid.innerHTML = `<div class="no-items-message"><i class="fas fa-spinner fa-spin"></i><h3>Loading today's specials...</h3></div>`;
+            
+            try {
+                const response = await fetch('/api/public/specials');
+                if (!response.ok) throw new Error('Could not fetch specials');
+                const items = await response.json();
+                
+                if (items.length === 0) {
+                    specialsGrid.innerHTML = `
+                        <div class="no-items-message">
+                            <i class="fas fa-utensils"></i>
+                            <h3>No Specials Today</h3>
+                            <p>Check back later for today's special offers!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                console.log('fetchTodaysSpecials: received items', items);
+                specialsGrid.innerHTML = items.map(item => {
+                    const dietIcon = item.diet === 'veg' 
+                        ? '<i class="fas fa-leaf" style="color: green; margin-right: 8px;" title="Vegetarian"></i>'
+                        : '<i class="fas fa-drumstick-bite" style="color: #8B4513; margin-right: 8px;" title="Non-Vegetarian"></i>';
+                    
+                    return `
+                        <div class="special-card" data-diet="${item.diet}">
+                            <div class="badge">
+                                <i class="fas fa-star"></i> Today's Special
+                            </div>
+                            <div class="special-card-img">
+                                <img src="${item.imageUrl || 'https://placehold.co/600x400/eeeeee/cccccc?text=Food+Image'}" 
+                                     alt="${item.name}" 
+                                     onerror="this.src='https://placehold.co/600x400/eeeeee/cccccc?text=Food+Image'">
+                            </div>
+                            <div class="special-card-content">
+                                <h3>${dietIcon}${item.name}</h3>
+                                <p>${item.description || 'A delicious special from our kitchen, prepared with care and fresh ingredients.'}</p>
+                                <div class="special-card-footer">
+                                    <span class="price">₹${item.price}</span>
+                                    <button class="order-now-btn" data-id="${item._id || item.id || item.menuId || ''}" data-name="${item.name}" title="id: ${item._id || item.id || item.menuId || ''}">
+                                        <i class="fas fa-cart-plus"></i> Order Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                // Re-apply veg filter after loading
+                filterSpecials(vegToggle.checked);
+                
+            } catch (error) {
+                console.error('Error fetching today\'s specials:', error);
+                specialsGrid.innerHTML = `
+                    <div class="no-items-message">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Unable to Load Specials</h3>
+                        <p>Please check your connection and try again.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // --- RECOMMENDED ITEMS ---
+        async function fetchRecommendedItems() {
+            if (!recommendationsGrid) return;
+            
+            try {
+                const response = await fetch('/api/public/recommended-items');
+                if (!response.ok) throw new Error('Could not fetch recommendations');
+                const items = await response.json();
+                
+                if (items.length === 0) {
+                    recommendationsGrid.innerHTML = `
+                        <div class="no-items-message">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>No Recommendations Yet</h3>
+                            <p>Popular items will appear here based on customer orders.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                console.log('fetchRecommendedItems: received items', items);
+                recommendationsGrid.innerHTML = items.map(item => {
+                    const dietIcon = item.diet === 'veg' 
+                        ? '<i class="fas fa-leaf" style="color: green; margin-right: 8px;" title="Vegetarian"></i>'
+                        : '<i class="fas fa-drumstick-bite" style="color: #8B4513; margin-right: 8px;" title="Non-Vegetarian"></i>';
+                    
+                    return `
+                        <div class="special-card" data-diet="${item.diet}">
+                            <div class="badge" style="background: var(--primary-purple);">
+                                <i class="fas fa-fire"></i> Popular
+                            </div>
+                            <div class="special-card-img">
+                                <img src="${item.imageUrl || 'https://placehold.co/600x400/eeeeee/cccccc?text=Food+Image'}" 
+                                     alt="${item.name}"
+                                     onerror="this.src='https://placehold.co/600x400/eeeeee/cccccc?text=Food+Image'">
+                            </div>
+                            <div class="special-card-content">
+                                <h3>${dietIcon}${item.name}</h3>
+                                <p>${item.description || 'A customer favorite! Try this popular dish loved by many.'}</p>
+                                <div class="special-card-footer">
+                                    <span class="price">₹${item.price}</span>
+                                    <button class="order-now-btn" data-id="${item._id || item.id || item.menuId || ''}" data-name="${item.name}" title="id: ${item._id || item.id || item.menuId || ''}">
+                                        <i class="fas fa-cart-plus"></i> Order Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                // Re-apply veg filter after loading
+                filterSpecials(vegToggle.checked);
+                
+            } catch (error) {
+                console.error('Error fetching recommended items:', error);
+                recommendationsGrid.innerHTML = `
+                    <div class="no-items-message">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Unable to Load Recommendations</h3>
+                        <p>Please check your connection and try again.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // --- ORDER QUEUE ---
+        async function updateOrderQueue() {
+            const orderQueueList = getEl('orderQueueList');
+            try {
+                const response = await fetch('/api/public/order-queue');
+                if (!response.ok) throw new Error('Network response was not ok.');
+                const orders = await response.json();
+                
+                if (orders.length === 0) {
+                    orderQueueList.innerHTML = `<li style="text-align: center; padding: 20px 0; opacity: 0.8;">No orders being prepared right now.</li>`;
+                    return;
+                }
+
+                orderQueueList.innerHTML = orders.map(order => {
+                    const statusClass = order.status.toLowerCase(); // 'preparing' or 'ready'
+                    return `
+                        <li class="queue-item">
+                            <div class="queue-item-header">
+                                <span class="order-id">${order.orderId}</span>
+                                <span class="order-status status-${statusClass}">${order.status}</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar progress-${statusClass}"></div>
+                            </div>
+                        </li>`;
+                }).join('');
+
+            } catch (error) {
+                console.error('Failed to fetch order queue:', error);
+                orderQueueList.innerHTML = `<li style="text-align: center; color: var(--danger);">Could not load order queue.</li>`;
+            }
+        }
+        
+        // --- FLOATING CART ---
+        async function updateFloatingCart(session) {
+            if (!floatingCartBtn) return;
+            
+            let count = 0;
+            try {
+                const apiEndpoint = session && session.loggedIn ? '/api/cart' : '/api/session-cart';
+                const res = await fetch(apiEndpoint);
+                if (!res.ok) throw new Error(`Failed to fetch cart from ${apiEndpoint}`);
+                
+                const cartData = await res.json();
+                count = cartData.items ? cartData.items.reduce((sum, item) => sum + item.quantity, 0) : 0;
+
+                if (count > 0) {
+                    cartItemCount.textContent = count;
+                    cartItemCount.classList.remove('hidden');
+                } else {
+                    cartItemCount.classList.add('hidden');
+                }
+            } catch (error) {
+                console.error("Failed to update floating cart:", error);
+                cartItemCount.classList.add('hidden');
+            }
+        }
+
+        // --- NOTIFICATIONS ---
+        async function fetchNotifications() {
+            if (!sessionData.loggedIn) return;
+
+            try {
+                const response = await fetch('/api/notifications');
+                if (!response.ok) throw new Error('Could not fetch notifications');
+                const data = await response.json();
+                
+                // Update the count first
+                lastNotificationCount = data.unreadCount;
+                updateNotificationBadge(); // Update badge immediately
+                
+                updateNotificationUI(data);
+                updateNotificationPanelUI(data);
+                
+                // Show popup for new notifications
+                if (data.unreadCount > 0 && data.unreadCount > (lastNotificationCount - 1)) {
+                    const unreadNotifications = data.notifications.filter(n => !n.isRead);
+                    if (unreadNotifications.length > 0) {
+                        const latest = unreadNotifications[0];
+                        showNotificationPopup(latest.title, latest.message, latest.type, latest._id);
+                    }
+                }
+                
+            } catch (error) {
+                console.error('Error fetching notifications:', error);
+            }
+        }
+
+        function updateNotificationUI({ notifications, unreadCount }) {
+            // Update badge count again to be safe
+            updateNotificationBadge();
+            
+            if (notifications && notifications.length > 0) {
+                notificationList.innerHTML = notifications.map(n => `
+                    <li class="notification-item ${!n.isRead ? 'unread' : ''}" data-id="${n._id}">
+                         <div class="notification-item-main">
+                            <div class="notification-icon type-${n.type}">
+                                <i class="fas ${getNotificationIcon(n.type)}"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-title">${n.title}</div>
+                                <div class="notification-message">${n.message}</div>
+                                <div class="notification-time">${new Date(n.createdAt).toLocaleString()}</div>
+                            </div>
+                        </div>
+                        <button class="notification-delete-btn" aria-label="Delete notification">&times;</button>
+                    </li>
+                `).join('');
+            } else {
+                notificationList.innerHTML = `
+                    <div class="notification-empty-state">
+                        <i class="fas fa-bell-slash"></i>
+                        <h4>No notifications yet</h4>
+                        <p>We'll notify you when something important happens.</p>
+                    </div>
+                `;
+            }
+            updateNotificationFooter();
+        }
+        
+        // Update notification panel UI
+        function updateNotificationPanelUI({ notifications, unreadCount }) {
+            if (notifications && notifications.length > 0) {
+                notificationPanelList.innerHTML = notifications.slice(0, 5).map(n => `
+                    <li class="notification-panel-item ${!n.isRead ? 'unread' : ''}" data-id="${n._id}">
+                        <div class="notification-panel-icon">
+                            <i class="fas ${getNotificationIcon(n.type)}"></i>
+                        </div>
+                        <div class="notification-panel-content">
+                            <div class="notification-panel-title">${n.title}</div>
+                            <div class="notification-panel-message">${n.message}</div>
+                            <div class="notification-panel-time">${new Date(n.createdAt).toLocaleString()}</div>
+                        </div>
+                    </li>
+                `).join('');
+            } else {
+                notificationPanelList.innerHTML = `
+                    <div class="notification-panel-empty">
+                        <i class="fas fa-bell-slash"></i>
+                        <h4>No notifications</h4>
+                        <p>You're all caught up! We'll notify you when something important happens.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Helper function to update notification badge
+        function updateNotificationBadge() {
+            const bellBadge = document.getElementById('notificationBadge');
+            if (bellBadge) {
+                if (lastNotificationCount > 0) {
+                    bellBadge.textContent = lastNotificationCount > 9 ? '9+' : lastNotificationCount;
+                    bellBadge.classList.remove('hidden');
+                } else {
+                    bellBadge.classList.add('hidden');
+                }
+            }
+        }
+
+        // Helper function to update notification footer visibility
+        function updateNotificationFooter() {
+            const footer = document.querySelector('.notification-modal-footer');
+            const notificationItems = document.querySelectorAll('.notification-item');
+            
+            if (footer) {
+                if (notificationItems.length > 0) {
+                    footer.style.display = 'flex';
+                } else {
+                    footer.style.display = 'none';
+                }
+            }
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                'order': 'fa-shopping-bag',
+                'promotion': 'fa-tag',
+                'announcement': 'fa-bullhorn',
+                'system': 'fa-cog',
+                'delivered': 'fa-check-circle',
+                'default': 'fa-bell'
+            };
+            return icons[type] || icons.default;
+        }
+        
+        async function handleMarkAllRead() {
+            try {
+                const response = await fetch('/api/notifications/mark-all-read', { method: 'POST' });
+                if (!response.ok) throw new Error('Server error');
+                
+                // Update all notifications in the UI to read
+                document.querySelectorAll('.notification-item.unread').forEach(item => {
+                    item.classList.remove('unread');
+                });
+                
+                document.querySelectorAll('.notification-panel-item.unread').forEach(item => {
+                    item.classList.remove('unread');
+                });
+                
+                // Update counts
+                lastNotificationCount = 0;
+                updateNotificationBadge(); // Make sure badge is updated
+                
+            } catch (error) {
+                console.error("Failed to mark notifications as read:", error);
+                showNotificationPopup('Error', 'Failed to mark notifications as read', 'system');
+            }
+        }
+
+        // --- AUTH & HEADER ---
+        async function updateHeader() {
+            try {
+                const response = await fetch('/api/session');
+                if (!response.ok) throw new Error('Session check failed');
+                sessionData = await response.json();
+                renderButtons(sessionData);
+                updateFloatingCart(sessionData); // Update cart after getting session
+                if (sessionData.loggedIn) fetchNotifications();
+            } catch (error) {
+                console.error('Error fetching session:', error);
+                sessionData = { loggedIn: false };
+                renderButtons(sessionData);
+                updateFloatingCart(sessionData); // Update cart for logged-out state
+            }
+        }
+
+        function renderButtons(session) {
+            let menuButtonDesktop = `<a href="/menu" id="menuLink"><button><i class="fas fa-utensils"></i> Menu</button></a>`;
+            let menuButtonMobile = `<a href="/menu" id="sidebarMenuLink"><i class="fas fa-utensils"></i><span>Menu</span></a>`;
+            let authButtonsDesktop = '';
+            let authLinksMobile = '';
+            let notificationButtonHTML = '';
+
+            // Clean up any existing notification button to prevent duplicates
+            const existingBell = document.getElementById('notificationBellBtn');
+            if (existingBell) {
+                existingBell.remove();
+            }
+            
+            if (session && session.loggedIn) {
+                const initials = session.fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                const firstName = session.fullName.split(' ')[0];
+
+                notificationButtonHTML = `
+                    <button class="notification-bell" id="notificationBellBtn" aria-label="Toggle Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge hidden" id="notificationBadge">0</span>
+                    </button>
+                `;
+
+                let profileImageHTML = session.profilePicture ? `<img src="${session.profilePicture}" alt="Profile" class="profile-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">` : '';
+                let profileInitialsHTML = `<div class="profile-initials" ${session.profilePicture ? 'style="display:none;"' : ''}>${initials}</div>`;
+
+                authButtonsDesktop = `
+                    <a href="/profile">
+                        <button class="profile-btn">
+                            ${profileImageHTML}
+                            ${profileInitialsHTML}
+                            <span>${firstName}</span>
+                        </button>
+                    </a>`;
+                
+                authLinksMobile = `
+                    <a href="/profile"><i class="fas fa-user"></i> <span>Profile (${firstName})</span></a>
+                    <button id="sidebarLogoutBtn"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></button>`;
+
+            } else {
+                authButtonsDesktop = `<a href="/login.html"><button><i class="fas fa-sign-in-alt"></i> Login</button></a>`;
+                authLinksMobile = `<a href="/login.html"><i class="fas fa-sign-in-alt"></i> <span>Login</span></a>`;
+            }
+            
+            // Render desktop-only buttons
+            headerButtons.innerHTML = menuButtonDesktop + authButtonsDesktop;
+            // Render mobile-only links
+            sidebarLinks.innerHTML = menuButtonMobile + authLinksMobile;
+
+            // Insert the notification button before the hamburger if it exists
+            if (notificationButtonHTML) {
+                hamburgerBtn.insertAdjacentHTML('beforebegin', notificationButtonHTML);
+            }
+        }
+
+        async function handleLogout() {
+            try {
+                const response = await fetch('/api/logout', { method: 'POST' });
+                if (response.ok) {
+                    window.location.reload();
+                } else {
+                    console.error("Logout failed on the server.");
+                }
+            } catch (error) {
+                console.error("Error during logout:", error);
+            }
+        }
+
+        // --- ADD TO CART ---
+        async function handleAddToCart(menuItemId) {
+            const apiEndpoint = sessionData.loggedIn ? '/api/cart' : '/api/session-cart';
+            try {
+                console.log('AddToCart: sending', { menuItemId, quantity: 1, apiEndpoint });
+                const response = await fetch(apiEndpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ menuItemId: menuItemId, quantity: 1 })
+                });
+                console.log('AddToCart: response status', response.status);
+
+                if (!response.ok) {
+                    let errorText = 'Failed to add item';
+                    try {
+                        const errorData = await response.json();
+                        errorText = errorData.message || errorText;
+                        console.error('AddToCart: server error body', errorData);
+                    } catch (e) {
+                        console.error('AddToCart: failed to parse error body', e);
+                    }
+                    throw new Error(errorText);
+                }
+
+                const respJson = await response.json().catch(() => null);
+                console.log('AddToCart: success response', respJson);
+                showNotificationPopup('Added to Cart', 'Item has been added successfully.', 'order');
+                updateFloatingCart(sessionData); // Update cart count immediately
+
+            } catch (error) {
+                console.error('Add to cart error:', error);
+                showNotificationPopup('Error', error.message, 'system');
+            }
+        }
+
+        
+        // --- EVENT HANDLERS & INITIALIZATION ---
+        const openSidebar = () => {
+            sidebar.classList.add('open');
+            sidebarOverlay.classList.add('open');
+        };
+        const closeSidebar = () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('open');
+        };
+        
+        const handleLinkClick = (event) => {
+             const menuLink = event.target.closest('#menuLink, #sidebarMenuLink, #floatingCartBtn');
+             if (menuLink) {
+                 event.preventDefault();
+                 if (sessionData.loggedIn) {
+                     const targetUrl = (menuLink.id === 'floatingCartBtn') ? '/menu#cart' : '/menu';
+                     window.location.href = targetUrl;
+                 } else {
+                     if(sidebar.classList.contains('open')) closeSidebar();
+                     loginPromptModal.classList.remove('hidden');
+                 }
+             }
+        };
+
+        // --- Event Listeners ---
+        hamburgerBtn.addEventListener('click', openSidebar);
+        closeSidebarBtn.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+        
+        document.body.addEventListener('click', (event) => {
+            const logoutBtn = event.target.closest('#logoutBtn, #sidebarLogoutBtn');
+            if (logoutBtn) handleLogout();
+            
+            handleLinkClick(event);
+            
+            const bellBtn = event.target.closest('#notificationBellBtn');
+            if (bellBtn) {
+                // Open centered notification panel
+                openNotificationPanel();
+                return;
+            }
+
+            // Close notification panel when clicking outside
+            if (!notificationPanel.contains(event.target) && !event.target.closest('#notificationBellBtn') && 
+                notificationPanel.classList.contains('open')) {
+                closeNotificationPanel();
+            }
+
+            // New logic for 'Order Now' button
+            const orderBtn = event.target.closest('.order-now-btn');
+            if (orderBtn) {
+                event.preventDefault();
+                const menuItemId = orderBtn.dataset.id;
+                if (menuItemId && menuItemId !== 'undefined' && menuItemId !== 'null') {
+                    handleAddToCart(menuItemId);
+                } else {
+                    console.error("Order button is missing a valid data-id attribute.");
+                    showNotificationPopup('Error', 'Could not add this item.', 'system');
+                }
+            }
+        });
+
+        // Notification panel event listeners
+        notificationPanelCloseBtn.addEventListener('click', closeNotificationPanel);
+        notificationPanelViewAllBtn.addEventListener('click', () => {
+            closeNotificationPanel();
+            openNotificationModal();
+        });
+        notificationPanelMarkReadBtn.addEventListener('click', handleMarkAllRead);
+
+        // Notification modal event listeners
+        notificationModalCloseBtn.addEventListener('click', closeNotificationModal);
+        notificationModalOverlay.addEventListener('click', (event) => {
+            if (event.target === notificationModalOverlay) {
+                closeNotificationModal();
+            }
+        });
+
+        markAllReadBtn.addEventListener('click', handleMarkAllRead);
+
+        clearAllNotifsBtn.addEventListener('click', async () => {
+             if (!confirm('Are you sure you want to clear all notifications?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/notifications', { method: 'DELETE' });
+                if (!response.ok) throw new Error('Server error');
+                
+                // Clear the UI
+                notificationList.innerHTML = `
+                    <div class="notification-empty-state">
+                        <i class="fas fa-bell-slash"></i>
+                        <h4>No notifications yet</h4>
+                        <p>We'll notify you when something important happens.</p>
+                    </div>
+                `;
+                
+                notificationPanelList.innerHTML = `
+                    <div class="notification-panel-empty">
+                        <i class="fas fa-bell-slash"></i>
+                        <h4>No notifications</h4>
+                        <p>You're all caught up! We'll notify you when something important happens.</p>
+                    </div>
+                `;
+                
+                // Reset counts
+                lastNotificationCount = 0;
+                updateNotificationBadge();
+                updateNotificationFooter();
+                
+            } catch (error) {
+                console.error("Failed to clear notifications:", error);
+                showNotificationPopup('Error', 'Failed to clear notifications', 'system');
+            }
+        });
+
+        notificationList.addEventListener('click', async (event) => {
+            const item = event.target.closest('.notification-item');
+            if (!item) return;
+
+            const notificationId = item.dataset.id;
+            if (!notificationId) return;
+
+            // Handle delete button click
+            if (event.target.closest('.notification-delete-btn')) {
+                const wasUnread = item.classList.contains('unread');
+                
+                try {
+                    const response = await fetch(`/api/notifications/${notificationId}`, { 
+                        method: 'DELETE' 
+                    });
+                    
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || 'Failed to delete notification');
+                    }
+                    
+                    // Only remove from DOM after successful server deletion
+                    item.remove();
+                    
+                    // Update counts and UI
+                    if(wasUnread) {
+                        lastNotificationCount = Math.max(0, lastNotificationCount - 1);
+                    }
+                    
+                    updateNotificationBadge(); // Update badge after deletion
+                    updateNotificationFooter();
+                    
+                } catch (error) {
+                    console.error('Error deleting notification:', error);
+                    showNotificationPopup('Error', 'Failed to delete notification', 'system');
+                    // Refresh notifications to restore state
+                    fetchNotifications();
+                }
+                return; // Stop further execution
+            }
+
+            // Handle marking as read (if the main body is clicked)
+            if (item.classList.contains('unread') && event.target.closest('.notification-item-main')) {
+                item.classList.remove('unread');
+                lastNotificationCount = Math.max(0, lastNotificationCount - 1);
+                updateNotificationBadge();
+                updateNotificationFooter();
+                
+                try {
+                    await fetch(`/api/notifications/${notificationId}/read`, { method: 'POST' });
+                } catch (error) {
+                    console.error('Error marking notification as read:', error);
+                    item.classList.add('unread'); // Revert on failure
+                    lastNotificationCount++;
+                    updateNotificationBadge();
+                    updateNotificationFooter();
+                }
+            }
+        });
+
+        // Notification Popup Event Listeners
+        notificationPopupCloseBtn.addEventListener('click', hideNotificationPopup);
+
+        closeModalBtn.addEventListener('click', () => loginPromptModal.classList.add('hidden'));
+        loginPromptModal.addEventListener('click', (event) => {
+            if (event.target === loginPromptModal) {
+                loginPromptModal.classList.add('hidden');
+            }
+        });
+        
+        themeToggle.addEventListener('change', handleThemeChange);
+        themeToggleMobile.addEventListener('change', handleThemeChange);
+        vegToggle.addEventListener('change', handleVegChange);
+        vegToggleMobile.addEventListener('change', handleVegChange);
+
+        function initializePage() {
+            loadThemePreference(); // Load theme first to prevent flash of wrong theme
+            fetchCanteenStatus();
+            fetchLatestAnnouncement();
+            fetchTodaysSpecials();
+            fetchRecommendedItems();
+            updateHeader(); // This function now also calls updateFloatingCart and fetchNotifications
+            updateOrderQueue();
+            initializeRealTimeUpdates(); // Start periodic refreshes for specials/recommendations
+            setInterval(updateOrderQueue, 5000); // Refresh queue every 5 seconds
+            setInterval(fetchNotifications, 30000); // Poll for new notifications every 30 seconds
+        }
+
+        initializePage();
+
+        // WebSocket-like periodic refreshes for specials and recommendations
+        function initializeRealTimeUpdates() {
+            // Refresh specials and recommendations every 2 minutes
+            setInterval(() => {
+                if (document.getElementById('specialsGrid') && 
+                    document.querySelector('.section').style.display !== 'none') {
+                    fetchTodaysSpecials();
+                }
+                if (document.getElementById('recommendationsGrid') && 
+                    document.querySelector('.section').style.display !== 'none') {
+                    fetchRecommendedItems();
+                }
+            }, 120000); // 2 minutes
+
+            // Also refresh when the page becomes visible again
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) {
+                    fetchTodaysSpecials();
+                    fetchRecommendedItems();
+                }
+            });
+        }
+    });
+    </script>
+</body> 
+</html>

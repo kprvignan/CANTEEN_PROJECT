@@ -1,0 +1,108 @@
+<html>
+<head>
+    <title>Billing</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+
+<h2>Total Amount: <span id="totalAmount">150</span></h2>
+<button id="payBtn">Pay Now</button>
+
+<!-- START PAYMENT SCRIPT -->
+<script>
+
+
+async function startPayment(amount, items) {
+    try {
+        // 1) Place the application order (creates Firestore order using session cart)
+        const placeResp = await fetch('/api/place-order', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' }
+        });
+        const placeJson = await placeResp.json();
+        if (!placeResp.ok) {
+            alert(placeJson.message || 'Failed to place order before payment.');
+            return;
+        }
+
+        const orderDocId = placeJson.orderId; // Firestore document id for the placed order
+
+        // 2) Create a Razorpay order on the server
+        const createResp = await fetch('/api/payment/order', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount: amount, currency: 'INR', receipt: `receipt_${orderDocId}` })
+        });
+        const razorOrder = await createResp.json();
+        if (!createResp.ok) {
+            alert(razorOrder.message || 'Failed to create payment order.');
+            return;
+        }
+
+        // 3) Get public Razorpay key
+        const keyResp = await fetch('/api/payment/key', { credentials: 'same-origin' });
+        const keyJson = await keyResp.json();
+        const razorKey = keyJson.key;
+
+        // 4) Open Razorpay checkout
+        const options = {
+            key: razorKey,
+            amount: razorOrder.amount,
+            currency: razorOrder.currency || 'INR',
+            name: 'Vignan Canteen',
+            description: 'Order Payment',
+            order_id: razorOrder.id,
+            handler: async function (response) {
+                // Verify payment on the server
+                const verifyResp = await fetch('/api/payment/verify', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        razorpay_order_id: response.razorpay_order_id,
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_signature: response.razorpay_signature
+                    })
+                });
+                const verifyJson = await verifyResp.json();
+                if (verifyResp.ok) {
+                    alert('Payment successful and verified!');
+                    // Redirect to orders or confirmation page
+                    window.location.href = '/orders';
+                } else {
+                    alert(verifyJson.message || 'Payment verification failed.');
+                }
+            },
+            prefill: {
+                name: '',
+                email: ''
+            },
+            notes: { orderDocId }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.on('payment.failed', function (resp) {
+            console.error('Razorpay payment failed', resp);
+            alert('Payment failed. Please try again.');
+        });
+        rzp.open();
+    } catch (err) {
+        console.error('Payment flow error:', err);
+        alert('An error occurred while initiating payment.');
+    }
+}
+
+document.getElementById("payBtn").addEventListener("click", function () {
+    let amount = parseFloat(document.getElementById("totalAmount").innerText);
+    let cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+    startPayment(amount, cartItems);
+});
+
+</script>
+<!-- END PAYMENT SCRIPT -->
+
+</body>
+</html>

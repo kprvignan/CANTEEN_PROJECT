@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Orders - Vignan University Canteen</title>
+    <link rel="icon" href="https://placehold.co/32x32/4b0082/FFFFFF?text=V">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Base Styles & Variables --- */
+        :root {
+            --primary-purple: #6a0dad;
+            --dark-purple: #4b0082;
+            --light-purple: #9370DB;
+            --accent-purple: #8a2be2;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-gray: #e9ecef;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --success: #28a745;
+            --danger: #dc3545;
+            
+            /* Theme-specific variables */
+            --bg-primary: var(--light-gray);
+            --bg-secondary: var(--white);
+            --bg-card: var(--light-gray);
+            --text-primary: var(--text-dark);
+            --text-secondary: var(--text-light);
+            --text-heading: var(--dark-purple);
+            --border-color: var(--dark-gray);
+            --shadow-color: rgba(0, 0, 0, 0.08);
+        }
+
+        body.dark-mode {
+            --primary-purple: #7e3ff2;
+            --dark-purple: #6a0dad;
+            --light-purple: #9370DB;
+            --accent-purple: #a45eff;
+
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --bg-card: #2a2a2a;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --text-heading: var(--accent-purple);
+            --border-color: #333333;
+            --shadow-color: rgba(0, 0, 0, 0.25);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--bg-secondary);
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px var(--shadow-color);
+            transition: var(--transition);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-container img {
+            height: 50px;
+        }
+        
+        .header-title h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            transition: var(--transition);
+        }
+        
+        .header-title small {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            display: block;
+            transition: var(--transition);
+        }
+
+        .header-toggles {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-left: 10px;
+            border-left: 1px solid var(--border-color);
+        }
+
+        /* --- Theme Toggle Styles --- */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toggle-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+        }
+        .theme-toggle-input:checked + .slider {
+             background-color: var(--primary-purple);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+        .slider.round {
+            border-radius: 24px;
+        }
+        .slider.round:before {
+            border-radius: 50%;
+        }
+        .theme-toggle-slider:before {
+            content: "\f185"; /* sun icon */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: #f39c12;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .theme-toggle-input:checked + .theme-toggle-slider:before {
+            content: "\f186"; /* moon icon */
+            color: var(--white);
+        }
+        
+        .header-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .header-buttons a { text-decoration: none; }
+        
+        .header-buttons button {
+            background-color: var(--primary-purple);
+            color: var(--white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 10px rgba(106, 13, 173, 0.2);
+        }
+        
+        .header-buttons button:hover {
+            background-color: var(--dark-purple);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(75, 0, 130, 0.3);
+        }
+
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--text-heading);
+            cursor: pointer;
+        }
+
+        /* --- Sidebar (Mobile Nav) --- */
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1999; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+        .sidebar-overlay.open { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+        .sidebar { position: fixed; top: 0; right: -300px; width: 280px; height: 100%; background-color: var(--bg-secondary); box-shadow: -5px 0 15px rgba(0,0,0,0.1); z-index: 2000; transition: right 0.3s ease-in-out, background-color 0.3s; display: flex; flex-direction: column; }
+        .sidebar.open { right: 0; }
+        .sidebar-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--border-color); }
+        .sidebar-header h3 { margin: 0; color: var(--text-heading); }
+        .close-sidebar-btn { background: none; border: none; font-size: 2rem; color: var(--text-secondary); cursor: pointer; line-height: 1; }
+        .sidebar-links { display: flex; flex-direction: column; padding: 20px; gap: 15px; }
+        .sidebar-links a, .sidebar-links button { text-decoration: none; color: var(--text-primary); background-color: var(--bg-primary); padding: 15px; border-radius: var(--border-radius); font-weight: 500; display: flex; align-items: center; gap: 12px; transition: var(--transition); border: none; width: 100%; text-align: left; font-size: 1rem; }
+        .sidebar-links a:hover, .sidebar-links button:hover { background-color: var(--primary-purple); color: var(--white); transform: translateX(5px); }
+        .sidebar-toggles {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* --- General Section Styles --- */
+        .section {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: var(--transition);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--text-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+            transition: var(--transition);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary-purple);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* Summary Cards */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .summary-card {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+             border: 1px solid var(--border-color);
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow-color);
+            border-color: var(--primary-purple);
+        }
+        
+        .summary-card i {
+            font-size: 2.5rem;
+            color: var(--primary-purple);
+            margin-bottom: 15px;
+        }
+        
+        .summary-card h3 {
+            font-size: 2rem;
+            color: var(--text-heading);
+            margin-bottom: 5px;
+        }
+        
+        .summary-card p {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Order Table */
+        .order-table-container {
+            overflow-x: auto;
+        }
+        
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .order-table th,
+        .order-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+        
+        .order-table th {
+            background-color: var(--bg-primary);
+            font-weight: 600;
+            color: var(--text-heading);
+            transition: var(--transition);
+        }
+        
+        .order-table tr:hover {
+            background-color: var(--bg-primary);
+        }
+
+        .order-table tr.item-hidden {
+            display: none;
+        }
+
+        .order-table th:last-child,
+        .order-table td:last-child {
+            white-space: nowrap;
+            width: 1%;
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-pending { background-color: #ffeac7; color: #b36b00; }
+        .status-preparing { background-color: #fff0c7; color: #b38700; }
+        .status-ready { background-color: #d1f7c8; color: #2a9e0a; }
+        .status-delivered { background-color: #c8f7dc; color: #0a9e4b; }
+        .status-cancelled { background-color: #f7c8c8; color: #a30c0c; }
+        
+        /* Action Buttons */
+        .action-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: var(--primary-purple);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .action-btn:hover {
+            background-color: var(--dark-purple);
+            transform: translateY(-2px);
+        }
+        .action-btn:disabled {
+            background-color: #555;
+            color: #999;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .action-btn.reviewed {
+            background-color: var(--success);
+        }
+        .action-btn.cancel-btn {
+            background-color: var(--danger);
+        }
+        .action-btn.cancel-btn:hover {
+            background-color: #c41c1c;
+        }
+        
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        
+        .modal-title {
+            color: var(--text-heading);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        #confirmModal .modal-content, #notificationModal .modal-content {
+            max-width: 420px;
+            padding: 40px;
+        }
+
+        #confirmModal .modal-icon, #notificationModal .modal-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        #confirmModal .modal-icon { color: var(--danger); }
+        .icon-success { color: var(--success); }
+        .icon-danger { color: var(--danger); }
+        .icon-info { color: var(--primary-purple); }
+
+        #confirmModal .modal-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        #confirmMessage {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin: 10px 0 30px;
+        }
+
+        #confirmModal .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        #confirmModal .action-btn {
+            padding: 10px 24px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        
+        /* Star Rating & Review Form */
+        .star-rating {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .star {
+            font-size: 2rem;
+            color: #555;
+            cursor: pointer;
+        }
+        .star:hover, .star.active { color: #ffc107; }
+        
+        .review-form { text-align: left; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 100px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+        .submit-review {
+            background: linear-gradient(to right, var(--primary-purple), var(--accent-purple));
+            color: var(--white);
+        }
+
+        /* Review Display */
+        .review-display {
+            background-color: var(--bg-primary);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 15px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .review-stars { color: #ffc107; }
+        .review-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .suggestion-text {
+            font-style: italic;
+            color: var(--primary-purple);
+            border-left: 3px solid var(--primary-purple);
+            padding-left: 10px;
+            margin-top: 10px;
+        }
+        .empty-placeholder {
+            text-align: center; padding: 40px; color: var(--text-secondary);
+        }
+        .empty-placeholder i {
+            font-size: 3rem; margin-bottom: 15px; display: block;
+        }
+        .empty-placeholder p {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        /* QR Code Scanner styling */
+        .qr-scanner-wrapper {
+            position: relative; width: 250px; height: 250px; margin: 20px auto 10px;
+            border-radius: var(--border-radius); padding: 10px;
+            background: var(--white); box-shadow: 0 0 10px var(--shadow-color);
+            overflow: hidden;
+        }
+        body.dark-mode .qr-scanner-wrapper { background: var(--light-gray); }
+        #qrCodeImage { width: 100%; height: 100%; display: block; }
+        .laser-scanner { position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px; }
+        .laser-scanner::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--danger), transparent);
+            box-shadow: 0 0 5px var(--danger); animation: scan-laser 3s infinite ease-in-out;
+        }
+        @keyframes scan-laser {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(220px); }
+        }
+
+        .continue-shopping {
+            text-align: center; margin-top: 30px;
+        }
+        .continue-shopping a {
+            display: inline-flex; align-items: center; gap: 8px; color: var(--primary-purple);
+            text-decoration: none; font-weight: 600; transition: var(--transition);
+        }
+        .continue-shopping a:hover {
+            color: var(--dark-purple); transform: translateX(-5px);
+        }
+        
+        @media (max-width: 992px) {
+            .header-toggles { display: none; }
+        }
+        
+        @media (max-width: 768px) {
+            .header-buttons { display: none; }
+            .hamburger-btn { display: block; }
+        }
+
+        /* --- MOBILE OPTIMIZATION (Max Width 600px) --- */
+        @media (max-width: 600px) {
+            /* General tightening for mobile */
+            .container {
+                padding: 0 10px;
+            }
+            .section {
+                padding: 20px 15px; /* Smaller section padding */
+                margin: 20px 0;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            /* Summary Cards - adjust number size */
+            .summary-card h3 {
+                font-size: 1.5rem; 
+            }
+            .summary-card p {
+                font-size: 0.9rem;
+            }
+
+            /* Table Optimization for Mobile */
+            .order-table th,
+            .order-table td {
+                padding: 12px 10px; /* Reduced padding */
+                font-size: 0.85rem; /* Slightly smaller text for better horizontal fit */
+            }
+
+            /* Ensure specific columns are constrained */
+            .order-table th:nth-child(1),
+            .order-table td:nth-child(1) {
+                width: 80px; /* Order ID column fixed width */
+                min-width: 80px;
+            }
+            
+            .order-table th:nth-child(6),
+            .order-table td:nth-child(6) {
+                width: 100px; /* Action column fixed width */
+                min-width: 100px;
+            }
+
+            .status-badge {
+                padding: 4px 8px; /* Smaller badge */
+                font-size: 0.75rem;
+            }
+            
+            .action-btn {
+                padding: 6px 10px; /* Smaller button */
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode"> <!-- Default to dark mode, JS will correct it -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeReviewModal">&times;</span>
+            <h2 class="modal-title">Rate Your Order</h2>
+            <div id="modalItemInfo" style="margin-bottom: 20px; font-weight: 500;"></div>
+            
+            <div class="star-rating">
+                <span class="star" data-value="1">★</span><span class="star" data-value="2">★</span><span class="star" data-value="3">★</span><span class="star" data-value="4">★</span><span class="star" data-value="5">★</span>
+            </div>
+            
+            <form class="review-form">
+                <input type="hidden" id="reviewOrderId">
+                <input type="hidden" id="reviewRating" value="0">
+                <div class="form-group">
+                    <label for="reviewComment">Your Review (Optional)</label>
+                    <textarea id="reviewComment" placeholder="How was your order?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="itemSuggestion">Suggest New Items (Optional)</label>
+                    <textarea id="itemSuggestion" placeholder="What would you like to see on our menu?"></textarea>
+                </div>
+                <button type="button" class="action-btn submit-review" id="submitReview">
+                    <i class="fas fa-paper-plane"></i> Submit Review
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2 class="modal-title" id="confirmTitle">Confirm Action</h2>
+            <p id="confirmMessage"></p>
+            <div class="modal-actions">
+                <button type="button" class="action-btn" id="confirmCancelBtn" style="background-color: #6c757d;">Cancel</button>
+                <button type="button" class="action-btn" id="confirmOkBtn" style="background-color: var(--danger);">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="notificationModal">
+        <div class="modal-content">
+            <div class="modal-icon" id="notificationIconContainer"></div>
+            <h2 class="modal-title" id="notificationTitle">Notification</h2>
+            <p id="notificationMessage"></p>
+            <div class="modal-actions">
+                <button type="button" class="action-btn" id="notificationOkBtn" style="background-color: var(--primary-purple);">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="orderDetailsModal">
+        <div class="modal-content" style="max-width: 450px; text-align: left;">
+            <span class="close-modal" id="closeDetailsModal">&times;</span>
+            <h2 class="modal-title" id="detailsModalTitle">Order Details</h2>
+            <div id="orderDetailsContent" style="margin-bottom: 20px;"></div>
+            <div style="text-align: center;">
+                 <div class="qr-scanner-wrapper" id="qr-wrapper" style="display: none;">
+                     <img id="qrCodeImage" src="" alt="Order QR Code">
+                     <div class="laser-scanner"></div>
+                 </div>
+                 <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 10px;">Scan this code at the counter to collect your order.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <header>
+        <div class="header-left">
+            <div class="logo-container">
+                <!-- Replaced non-working logo path with placeholder -->
+                <a href="/index.html"><img src="https://placehold.co/50x50/6a0dad/FFFFFF?text=V" alt="Vignan Logo"></a>
+                <div class="header-title">
+                    <h1>Vignan Canteen</h1>
+                    <small>Your Orders</small>
+                </div>
+            </div>
+            <div class="header-toggles">
+                <div class="toggle-container">
+                    <label for="themeToggle" class="toggle-label">Theme</label>
+                    <label class="switch">
+                      <input type="checkbox" id="themeToggle" class="theme-toggle-input">
+                      <span class="slider round theme-toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-right-controls">
+            <div class="header-buttons" id="headerButtons"><!-- Desktop buttons loaded by JS --></div>
+            <button class="hamburger-btn" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button id="closeSidebarBtn" class="close-sidebar-btn">&times;</button>
+        </div>
+        <div class="sidebar-links" id="sidebarLinks"><!-- Mobile links loaded by JS --></div>
+        <div class="sidebar-toggles">
+             <div class="toggle-container">
+                <label for="themeToggleMobile" class="toggle-label">Dark Mode</label>
+                <label class="switch">
+                  <input type="checkbox" id="themeToggleMobile" class="theme-toggle-input">
+                  <span class="slider round theme-toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+    </nav>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="container">
+        <div class="summary-cards">
+            <div class="summary-card">
+                <i class="fas fa-shopping-bag"></i>
+                <h3 id="totalOrders">0</h3>
+                <p>Total Orders</p>
+            </div>
+            <div class="summary-card">
+                <i class="fas fa-clock"></i>
+                <h3 id="pendingOrders">0</h3>
+                <p>Active Orders</p>
+            </div>
+            <div class="summary-card">
+                <i class="fas fa-check-circle"></i>
+                <h3 id="deliveredOrders">0</h3>
+                <p>Completed</p>
+            </div>
+            <div class="summary-card">
+                <i class="fas fa-star"></i>
+                <h3 id="reviewCount">0</h3>
+                <p>Your Reviews</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Active Orders</h2>
+            <div class="order-table-container">
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th><th>Items</th><th>Price</th><th>Status</th><th>Date</th><th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activeOrdersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Order History</h2>
+            <div class="order-table-container">
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th><th>Items</th><th>Price</th><th>Status</th><th>Date</th><th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyOrdersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Your Reviews</h2>
+            <div id="reviewsContainer"></div>
+        </div>
+
+        <div class="continue-shopping">
+            <a href="/index.html"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // DOM Elements
+        const getEl = (id) => document.getElementById(id);
+        const activeOrdersTableBody = getEl('activeOrdersTableBody');
+        const historyOrdersTableBody = getEl('historyOrdersTableBody');
+        const reviewsContainer = getEl('reviewsContainer');
+        const reviewModal = getEl('reviewModal');
+        const closeModalBtn = getEl('closeReviewModal');
+        const stars = document.querySelectorAll('.star');
+        const submitReviewBtn = getEl('submitReview');
+        
+        const confirmModal = getEl('confirmModal');
+        const confirmTitle = getEl('confirmTitle');
+        const confirmMessage = getEl('confirmMessage');
+        const confirmOkBtn = getEl('confirmOkBtn');
+        const confirmCancelBtn = getEl('confirmCancelBtn');
+
+        const notificationModal = getEl('notificationModal');
+        const notificationTitle = getEl('notificationTitle');
+        const notificationMessage = getEl('notificationMessage');
+        const notificationOkBtn = getEl('notificationOkBtn');
+        const notificationIconContainer = getEl('notificationIconContainer');
+        
+        const orderDetailsModal = getEl('orderDetailsModal');
+        const closeDetailsModal = getEl('closeDetailsModal');
+        const qrCodeImage = getEl('qrCodeImage');
+        const orderDetailsContent = getEl('orderDetailsContent');
+        const detailsModalTitle = getEl('detailsModalTitle');
+
+        const hamburgerBtn = getEl('hamburgerBtn');
+        const sidebar = getEl('sidebar');
+        const sidebarOverlay = getEl('sidebarOverlay');
+        const closeSidebarBtn = getEl('closeSidebarBtn');
+        const body = document.body;
+
+        const themeToggle = getEl('themeToggle');
+        const themeToggleMobile = getEl('themeToggleMobile');
+
+        let confirmCallback = null;
+        
+        const noActiveOrdersHTML = `<tr><td colspan="6" class="empty-placeholder"><i class="fas fa-shopping-basket"></i><p>No active orders right now.</p><p>Ready to order something delicious?</p><a href="/menu" class="action-btn" style="margin-top: 15px; background: var(--primary-purple);"><i class="fas fa-utensils"></i> Browse Menu</a></td></tr>`;
+        const noHistoryOrdersHTML = `<tr><td colspan="6" class="empty-placeholder"><i class="fas fa-history"></i><p>You have no past orders.</p><p>Your completed orders will appear here once you've ordered.</p></td></tr>`;
+
+        // --- THEME LOGIC ---
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            body.classList.toggle('dark-mode', isDark);
+            if (themeToggle) themeToggle.checked = isDark;
+            if (themeToggleMobile) themeToggleMobile.checked = isDark;
+        }
+
+        function saveThemePreference(theme) {
+            localStorage.setItem('vignanCanteenTheme', theme);
+        }
+
+        function loadThemePreference() {
+            const savedTheme = localStorage.getItem('vignanCanteenTheme');
+            const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else if (systemPrefersDark) {
+                applyTheme('dark');
+            } else {
+                applyTheme('light');
+            }
+        }
+
+        function handleThemeChange(event) {
+            const newTheme = event.target.checked ? 'dark' : 'light';
+            applyTheme(newTheme);
+            saveThemePreference(newTheme);
+        }
+        
+        // --- Notification Modal Logic ---
+        function showNotification(title, message, type = 'info') {
+            notificationTitle.textContent = title;
+            notificationMessage.innerHTML = message; 
+            
+            let iconClass = 'fas ';
+            let iconColorClass = '';
+            switch(type) {
+                case 'success': iconClass += 'fa-check-circle'; iconColorClass = 'icon-success'; break;
+                case 'error': iconClass += 'fa-times-circle'; iconColorClass = 'icon-danger'; break;
+                default: iconClass += 'fa-info-circle'; iconColorClass = 'icon-info'; break;
+            }
+            notificationIconContainer.innerHTML = `<i class="${iconClass}"></i>`;
+            notificationIconContainer.firstElementChild.className = `${iconClass} ${iconColorClass}`;
+            notificationModal.classList.add('show');
+        }
+
+        notificationOkBtn.addEventListener('click', () => notificationModal.classList.remove('show'));
+
+        // --- Confirmation Modal Logic ---
+        function showConfirm(title, message, callback) {
+            confirmTitle.textContent = title;
+            confirmMessage.textContent = message;
+            confirmCallback = callback;
+            confirmModal.classList.add('show');
+        }
+
+        function hideConfirm() {
+            confirmModal.classList.remove('show');
+        }
+
+        confirmCancelBtn.addEventListener('click', hideConfirm);
+        confirmOkBtn.addEventListener('click', () => {
+            if (confirmCallback) confirmCallback();
+            hideConfirm();
+        });
+
+        // --- Data Fetching and Rendering ---
+        // NOTE: In a real-world scenario, this fetch should use the Firebase/Firestore setup
+        // and handle authentication with __initial_auth_token and __app_id.
+        // Since Firebase implementation is missing, I am leaving the generic fetch for mock data.
+
+        async function fetchWithRetry(url, options = {}, maxRetries = 3) {
+            const apiKey = ""; // Canvas runtime provides API key
+            const baseApiUrl = 'https://generativelanguage.googleapis.com/v1beta/models'; 
+            
+            // We are using a mock API endpoint here, not the Gemini API
+            if (url.startsWith('/api')) { 
+                for (let i = 0; i < maxRetries; i++) {
+                    try {
+                        // Include session cookies for same-origin requests so protected endpoints work
+                        const fetchOptions = Object.assign({ credentials: 'same-origin' }, options);
+                        const response = await fetch(url, fetchOptions);
+                        if (response.status === 401) { 
+                             // Mock sign out if auth fails for the mock API
+                             console.log("Mock API Auth Failed (401). Redirecting to login.");
+                             window.location.href = '/login'; 
+                             return { ok: false, status: 401, json: async () => ({ message: 'Unauthenticated' })};
+                        }
+                        if (response.ok) return response;
+                        
+                        // Handle specific retryable errors or just backoff
+                        await new Promise(resolve => setTimeout(resolve, Math.pow(2, i) * 100)); 
+                    } catch (error) {
+                        console.error(`Attempt ${i + 1} failed:`, error);
+                        if (i === maxRetries - 1) throw error;
+                        await new Promise(resolve => setTimeout(resolve, Math.pow(2, i) * 100));
+                    }
+                }
+            }
+            // Fallback for non-mock or non-Firebase endpoints (though ideally all should use a dedicated service)
+            return fetch(url, options);
+        }
+
+        async function fetchAndRenderOrders() {
+            try {
+                // Mock endpoint assumes to return user's orders
+                const response = await fetchWithRetry('/api/orders'); 
+                if (!response.ok) {
+                    if (response.status !== 401) throw new Error('Failed to load orders.');
+                    return; // 401 handled in fetchWithRetry
+                }
+                const orders = await response.json();
+                renderOrders(orders);
+                renderReviews(orders);
+                updateSummaryCards(orders);
+            } catch (error) {
+                console.error("Failed to fetch orders:", error);
+                activeOrdersTableBody.innerHTML = '<tr><td colspan="6">Could not load your orders. Please try again.</td></tr>';
+                historyOrdersTableBody.innerHTML = '<tr><td colspan="6">Could not load your history.</td></tr>';
+            }
+        }
+
+        function renderOrders(orders) {
+            activeOrdersTableBody.innerHTML = '';
+            historyOrdersTableBody.innerHTML = '';
+            
+            // Sort by order date descending
+            orders.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
+            
+            const activeStatuses = ['Pending', 'Preparing', 'Ready'];
+
+            if (orders.length === 0) {
+                activeOrdersTableBody.innerHTML = noActiveOrdersHTML;
+                historyOrdersTableBody.innerHTML = noHistoryOrdersHTML;
+                return;
+            }
+
+            let activeCount = 0;
+            let historyCount = 0;
+
+            orders.forEach(order => {
+                const itemsSummary = order.items.map(i => i.menuItem ? `${i.menuItem.name} (x${i.quantity})` : 'Item not found').join(', ');
+                const orderIdDisplay = order.orderId || order._id.substring(0, 6);
+                const orderRowHtml = `
+                    <td>#${orderIdDisplay}</td>
+                    <td>${itemsSummary}</td>
+                    <td>₹${order.finalAmount.toFixed(2)}</td>
+                    <td><span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span></td>
+                    <td>${new Date(order.orderDate).toLocaleDateString()}</td>`;
+
+                if (activeStatuses.includes(order.status)) {
+                    activeCount++;
+                    let actionButtonHtml = '';
+                    if (order.status === 'Pending') {
+                        actionButtonHtml = `<button class="action-btn cancel-btn" data-order-id="${order._id}">Cancel</button>`;
+                    } else {
+                        actionButtonHtml = `<button class="action-btn view-details-btn" data-order-id="${order._id}">View QR</button>`;
+                    }
+                    activeOrdersTableBody.innerHTML += `<tr>${orderRowHtml}<td>${actionButtonHtml}</td></tr>`;
+                } else {
+                    historyCount++;
+                    let actionHtml = '';
+                    if (order.status === 'Cancelled') {
+                        actionHtml = `<span class="status-badge status-cancelled">Cancelled</span>`;
+                    } else if (order.review && order.review.rating) {
+                        actionHtml = `<button class="action-btn reviewed" disabled>Reviewed</button>`;
+                    } else { // 'Delivered'
+                        actionHtml = `<button class="action-btn review-btn" data-order-id="${order._id}" data-item="${itemsSummary}">Review</button>`;
+                    }
+                    historyOrdersTableBody.innerHTML += `<tr>${orderRowHtml}<td>${actionHtml}</td></tr>`;
+                }
+            });
+            
+            if(activeCount === 0) activeOrdersTableBody.innerHTML = noActiveOrdersHTML;
+            if(historyCount === 0) historyOrdersTableBody.innerHTML = noHistoryOrdersHTML;
+        }
+
+        function renderReviews(orders) {
+            reviewsContainer.innerHTML = '';
+            const reviewedOrders = orders.filter(o => o.review && o.review.rating > 0).sort((a,b) => new Date(b.review.date) - new Date(a.review.date));
+
+            if (reviewedOrders.length === 0) {
+                 reviewsContainer.innerHTML = `<div class="empty-placeholder"><i class="fas fa-comment-slash"></i><p>You haven't submitted any reviews yet.</p></div>`;
+                 return;
+            }
+
+            reviewedOrders.forEach(order => {
+                let starsHtml = Array.from({length: 5}, (_, i) => 
+                    `<span class="star ${i < order.review.rating ? 'active' : ''}">★</span>`
+                ).join('');
+                const reviewElement = document.createElement('div');
+                reviewElement.className = 'review-display';
+                reviewElement.innerHTML = `
+                    <div class="review-header">
+                        <div class="review-stars">${starsHtml}</div>
+                        <div class="review-date">${new Date(order.review.date).toLocaleDateString()}</div>
+                    </div>
+                    ${order.review.comment ? `<p class="review-text">${order.review.comment}</p>` : ''}
+                    ${order.review.suggestion ? `<p class="suggestion-text"><strong>Suggestion:</strong> ${order.review.suggestion}</p>` : ''}
+                `;
+                reviewsContainer.appendChild(reviewElement);
+            });
+        }
+        
+        function updateSummaryCards(orders) {
+            getEl('totalOrders').textContent = orders.length;
+            getEl('pendingOrders').textContent = orders.filter(o => ['Pending', 'Preparing', 'Ready'].includes(o.status)).length;
+            getEl('deliveredOrders').textContent = orders.filter(o => o.status === 'Delivered').length;
+            getEl('reviewCount').textContent = orders.filter(o => o.review && o.review.rating > 0).length;
+        }
+
+        // --- Sidebar Logic ---
+        const openSidebar = () => { sidebar.classList.add('open'); sidebarOverlay.classList.add('open'); };
+        const closeSidebar = () => { sidebar.classList.remove('open'); sidebarOverlay.classList.remove('open'); };
+
+        // --- Event Listeners ---
+        hamburgerBtn.addEventListener('click', openSidebar);
+        closeSidebarBtn.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        themeToggle.addEventListener('change', handleThemeChange);
+        themeToggleMobile.addEventListener('change', handleThemeChange);
+
+        document.body.addEventListener('click', async (e) => {
+            if (e.target.classList.contains('review-btn')) {
+                getEl('reviewOrderId').value = e.target.dataset.orderId;
+                getEl('modalItemInfo').textContent = `Order #${e.target.dataset.orderId.substring(0, 6)}: ${e.target.dataset.item}`;
+                getEl('reviewRating').value = '0';
+                getEl('reviewComment').value = '';
+                getEl('itemSuggestion').value = '';
+                stars.forEach(star => star.classList.remove('active'));
+                reviewModal.classList.add('show');
+            }
+            if (e.target.classList.contains('cancel-btn') && !e.target.disabled) {
+                const orderId = e.target.dataset.orderId;
+                showConfirm('Cancel Order', 'Are you sure you want to cancel this order? This cannot be undone.', async () => {
+                    try {
+                        const response = await fetchWithRetry(`/api/orders/${orderId}/cancel`, { method: 'POST' });
+                        const result = await response.json();
+                        if (!response.ok) throw new Error(result.message || 'Failed to cancel order.');
+                        showNotification('Order Cancelled', 'Your order has been cancelled.', 'success');
+                        fetchAndRenderOrders();
+                    } catch (error) {
+                        showNotification('Cancellation Failed', error.message, 'error');
+                    }
+                });
+            }
+            if (e.target.classList.contains('view-details-btn')) {
+                const orderId = e.target.dataset.orderId;
+                try {
+                    const response = await fetchWithRetry(`/api/orders/${orderId}/details`);
+                    if (!response.ok) throw new Error('Could not fetch order details.');
+                    const order = await response.json();
+                    
+                    detailsModalTitle.textContent = `Order #${order.orderId}`;
+                    const itemsHtml = order.items.map(item => `<li>${item.menuItem.name} (x${item.quantity}) - ₹${(item.price * item.quantity).toFixed(2)}</li>`).join('');
+                    orderDetailsContent.innerHTML = `
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <strong>Your Collection OTP</strong>
+                            <p style="font-size: 2.5rem; font-weight: bold; color: var(--danger); letter-spacing: 5px; margin: 5px 0;">${order.otp}</p>
+                        </div>
+                        <p><strong>Status:</strong> <span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span></p>
+                        <p><strong>Items:</strong></p>
+                        <ul style="list-style-position: inside; padding-left: 10px; margin-bottom: 10px;">${itemsHtml}</ul>
+                        <p><strong>Total Paid:</strong> ₹${order.finalAmount.toFixed(2)}</p>
+                    `;
+                    getEl('qrCodeImage').src = order.qrCodeDataUrl || 'https://placehold.co/200x200/F0F0F0/6a0dad?text=QR+Code';
+                    getEl('qr-wrapper').style.display = order.qrCodeDataUrl ? 'block' : 'block'; // Always show wrapper, placeholder if no data
+                    orderDetailsModal.classList.add('show');
+                } catch (error) {
+                    showNotification('Error', 'Could not load order details.', 'error');
+                }
+            }
+        });
+
+        closeModalBtn.addEventListener('click', () => reviewModal.classList.remove('show'));
+        closeDetailsModal.addEventListener('click', () => orderDetailsModal.classList.remove('show'));
+
+        window.addEventListener('click', (e) => { 
+            if(e.target === reviewModal) reviewModal.classList.remove('show');
+            if(e.target === orderDetailsModal) orderDetailsModal.classList.remove('show');
+            if(e.target === confirmModal) confirmModal.classList.remove('show');
+            if(e.target === notificationModal) notificationModal.classList.remove('show');
+        });
+
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                const value = this.dataset.value;
+                getEl('reviewRating').value = value;
+                stars.forEach(s => s.classList.toggle('active', s.dataset.value <= value));
+            });
+        });
+
+        submitReviewBtn.addEventListener('click', async () => {
+            const review = {
+                orderId: getEl('reviewOrderId').value,
+                rating: parseInt(getEl('reviewRating').value),
+                comment: getEl('reviewComment').value,
+                suggestion: getEl('itemSuggestion').value
+            };
+            if (review.rating === 0) { showNotification('Rating Required', 'Please select a star rating.', 'error'); return; }
+            try {
+                const response = await fetchWithRetry('/api/review', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(review)
+                });
+                if (!response.ok) { const err = await response.json(); throw new Error(err.message || 'Failed to submit.'); }
+                reviewModal.classList.remove('show');
+                showNotification('Review Submitted', 'Thank you for your feedback!', 'success');
+                fetchAndRenderOrders();
+            } catch (error) { showNotification('Error', error.message, 'error'); }
+        });
+        
+        async function updateHeader() {
+             try {
+                // Mock endpoint assumes to return user's session data
+                const response = await fetchWithRetry('/api/session');
+                if (!response.ok) throw new Error('Session check failed');
+                const session = await response.json();
+
+                let menuBtn = `<a href="/menu"><button><i class="fas fa-utensils"></i> Menu</button></a>`;
+                let homeBtn = `<a href="/index.html"><button><i class="fas fa-home"></i> Home</button></a>`;
+                let ordersBtn = `<a href="/orders"><button style="background-color: var(--dark-purple);"><i class="fas fa-list-alt"></i> Orders</button></a>`;
+                let authBtn = session.loggedIn 
+                    ? `<a href="/profile"><button>${session.fullName.split(' ')[0]}</button></a>` 
+                    : `<a href="/login"><button><i class="fas fa-sign-in-alt"></i> Login</button></a>`;
+                
+                getEl('headerButtons').innerHTML = homeBtn + menuBtn + ordersBtn + authBtn;
+
+                let mobileLinks = `
+                    <a href="/index.html"><i class="fas fa-home"></i> <span>Home</span></a>
+                    <a href="/menu"><i class="fas fa-utensils"></i> <span>Menu</span></a>
+                    <a href="/orders" style="background-color: var(--primary-purple); color: var(--white);"><i class="fas fa-list-alt"></i> <span>Your Orders</span></a>
+                `;
+                mobileLinks += session.loggedIn
+                    ? `<a href="/profile"><i class="fas fa-user"></i> <span>Profile</span></a>`
+                    : `<a href="/login"><i class="fas fa-sign-in-alt"></i> <span>Login</span></a>`;
+                getEl('sidebarLinks').innerHTML = mobileLinks;
+                
+            } catch (error) {
+                console.error('Error fetching session:', error);
+                // Fallback links if session fails
+                getEl('headerButtons').innerHTML = `<a href="/login"><button><i class="fas fa-sign-in-alt"></i> Login</button></a>`;
+                getEl('sidebarLinks').innerHTML = `<a href="/index.html"><i class="fas fa-home"></i> <span>Home</span></a><a href="/login"><i class="fas fa-sign-in-alt"></i> <span>Login</span></a>`;
+            }
+        };
+
+        function initializePage() {
+            loadThemePreference();
+            updateHeader();
+            fetchAndRenderOrders();
+        };
+
+        initializePage();
+    });
+    </script>
+</body>
+</html>

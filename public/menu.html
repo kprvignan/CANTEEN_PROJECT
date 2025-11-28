@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Vignan University Canteen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://placehold.co/32x32/4b0082/FFFFFF?text=V" type="image/jpeg">
+    <style>
+        :root {
+            --primary-purple: #6a0dad;
+            --dark-purple: #4b0082;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --success: #4CAF50;
+            --danger: #f44336;
+
+            /* Light Mode Defaults */
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-heading: #7e3ff2;
+            --border-color: #eee;
+            --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        body.dark-mode {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --text-heading: #9e47ff;
+            --border-color: #333;
+            --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            margin: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+        header { 
+            background-color: var(--bg-secondary); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            padding: 12px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-container img { height: 55px; width:55px; border-radius: 8px; }
+        .header-title h1 { font-size: 1.4rem; color: var(--text-heading); margin:0; }
+        .header-title small { font-size: 0.75rem; color: var(--text-secondary); }
+
+        /* --- Theme Toggle & Veg Toggle Styles --- */
+        .header-toggles { display: flex; align-items: center; gap: 15px; }
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toggle-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: var(--success);
+        }
+        .theme-toggle-input:checked + .slider {
+            background-color: var(--primary-purple);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+        
+        /* Theme toggle icons */
+        .theme-toggle-slider:before {
+            content: "\f185"; /* sun icon */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: #f39c12;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .theme-toggle-input:checked + .theme-toggle-slider:before {
+            content: "\f186"; /* moon icon */
+            color: var(--white);
+        }
+
+        .header-right-controls { display: flex; align-items: center; gap: 20px; }
+        .header-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+        .header-buttons a, .header-buttons button { text-decoration: none; }
+        .header-buttons button { background-color: var(--primary-purple); color: var(--white); border: none; padding: 8px 16px; border-radius: 30px; font-weight: 600; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .header-buttons button:hover { background-color: var(--dark-purple); transform: translateY(-2px); }
+        .header-buttons #logoutBtn { background-color: var(--danger); }
+        .cart-indicator { position: absolute; top: -7px; right: -10px; background-color: var(--danger); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; }
+        .view-toggle { display: flex; justify-content: center; margin-bottom: 25px; gap: 15px; }
+        .view-toggle-btn { background-color: var(--bg-secondary); border: 2px solid var(--primary-purple); color: var(--primary-purple); padding: 10px 25px; border-radius: 30px; font-weight: 600; cursor: pointer; transition: var(--transition); }
+        .view-toggle-btn.active, .view-toggle-btn:hover { background-color: var(--primary-purple); color: var(--white); }
+        .menu-header { text-align: center; margin-bottom: 30px; }
+        .menu-header h1 { color: var(--text-heading); font-size: 2.5rem; }
+        .menu-categories { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+        .category-btn { background-color: var(--bg-secondary); border: 2px solid var(--primary-purple); color: var(--primary-purple); padding: 10px 20px; border-radius: 30px; font-weight: 600; cursor: pointer; transition: var(--transition); text-transform: capitalize; }
+        .category-btn.active, .category-btn:hover { background-color: var(--primary-purple); color: var(--white); }
+        .menu-items-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .menu-item { background-color: var(--bg-secondary); border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--card-shadow); transition: var(--transition); display: flex; flex-direction: column; }
+        .menu-item:hover { transform: translateY(-5px); }
+        .item-image img { width: 100%; height: 200px; object-fit: cover; }
+        .item-details { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .item-details p { flex-grow: 1; margin: 10px 0; color: var(--text-secondary); }
+        .item-title { display: flex; justify-content: space-between; align-items: center; }
+        .item-title span:first-child { font-weight: 700; font-size: 1.3rem; color: var(--text-heading); }
+        .item-price { font-weight: 700; color: var(--primary-purple); font-size: 1.2rem; }
+        .item-controls { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .quantity-control { display: flex; align-items: center; gap: 10px; }
+        .quantity-btn { background-color: var(--bg-primary); color: var(--text-heading); border: 1px solid var(--border-color); border-radius: 50%; width: 30px; height: 30px; cursor: pointer; transition: var(--transition); font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+        .quantity-input { width: 50px; padding: 5px; border-radius: 8px; text-align: center; border: 1px solid var(--border-color); background-color: var(--bg-secondary); color: var(--text-primary); }
+        .add-to-cart-btn { background-color: var(--primary-purple); color: var(--white); border: none; padding: 10px 15px; border-radius: 20px; cursor: pointer; }
+
+        /* --- Styles for Unavailable Items --- */
+        .menu-item.unavailable {
+            filter: grayscale(100%);
+            cursor: not-allowed;
+            opacity: 0.8;
+            border: 2px solid var(--danger);
+        }
+        .menu-item.unavailable:hover {
+            transform: translateY(0); /* Disable hover effect */
+        }
+        .add-to-cart-btn.unavailable-btn {
+            background: var(--danger); /* Use danger color for clear unavailable status */
+            color: var(--white);
+            border: none;
+            cursor: not-allowed;
+            width: 100%;
+            justify-content: center;
+            font-weight: 700;
+        }
+        .add-to-cart-btn.unavailable-btn:hover {
+            /* Override any hover effects from the base class */
+            background: var(--danger);
+            color: var(--white);
+            transform: translateY(0);
+        }
+
+        .checkout-btn.disabled { background-color: #cccccc !important; cursor: not-allowed !important; color: #888888 !important; }
+        .cart-section { background-color: var(--bg-secondary); border-radius: var(--border-radius); padding: 30px; box-shadow: var(--card-shadow); }
+        .section-title { text-align: center; margin-bottom: 25px; color: var(--text-heading); font-size: 2rem; }
+        .empty-cart { text-align: center; padding: 40px 20px; }
+        .cart-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .cart-card { display: grid; grid-template-columns: 100px 1fr auto; gap: 20px; padding: 20px; background: var(--bg-primary); border-radius: var(--border-radius); align-items: center; }
+        .cart-image img { width: 100px; height: 100px; border-radius: 10px; object-fit: cover; }
+        .cart-info h3 { color: var(--text-heading); margin: 0 0 5px 0; }
+        .cart-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 15px; }
+        .remove-btn { background: var(--danger); color: var(--white); border: none; cursor: pointer; padding: 8px 16px; border-radius: 20px; }
+        .cart-summary { background: var(--bg-primary); border-radius: var(--border-radius); padding: 25px; margin-top: 30px; }
+        .summary-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed var(--border-color); }
+        .coupon-input-container { display: flex; width: 100%; gap: 10px; }
+        .coupon-input-container input { flex-grow: 1; border: 1px solid var(--border-color); border-radius: 20px; padding: 0 15px; background-color: var(--bg-secondary); color: var(--text-primary); }
+        .coupon-input-container button { background: var(--dark-purple); color: white; border: none; padding: 10px 15px; border-radius: 20px; cursor: pointer; }
+        #discountRow { color: var(--success); }
+        .total-row { font-weight: 700; font-size: 1.3rem; color: var(--text-heading); }
+        .cart-actions { display: flex; justify-content: space-between; margin-top: 30px; }
+        .cart-btn { padding: 14px 32px; border-radius: 30px; font-weight: 600; cursor: pointer; border: none; }
+        .checkout-btn { background: var(--primary-purple); color: var(--white); }
+        .status-message { padding: 15px; margin: 20px 0; border-radius: 8px; text-align: center; display: none; }
+        .success { background-color: rgba(76, 175, 80, 0.15); color: var(--success); }
+        .error { background-color: rgba(244, 67, 54, 0.15); color: var(--danger); }
+        .coupon-storage { background-color: var(--bg-secondary); border-radius: var(--border-radius); padding: 20px; margin-bottom: 25px; box-shadow: var(--card-shadow); display: none; }
+        .coupon-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; margin-top: 15px; }
+        .coupon-item { background: var(--bg-primary); border: 1px dashed var(--primary-purple); border-radius: 10px; padding: 15px; }
+        .coupon-code-storage { font-weight: 600; color: var(--primary-purple); }
+
+        /* --- Sidebar Styles --- */
+        .hamburger-btn { display: none; background: none; border: none; font-size: 1.5rem; color: var(--primary-purple); cursor: pointer; }
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1999; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+        .sidebar-overlay.open { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+        .sidebar { position: fixed; top: 0; right: -300px; width: 280px; height: 100%; background-color: var(--bg-secondary); box-shadow: -5px 0 15px rgba(0,0,0,0.1); z-index: 2000; transition: right 0.3s ease-in-out; display: flex; flex-direction: column; }
+        .sidebar.open { right: 0; }
+        .sidebar-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--border-color); }
+        .sidebar-header h3 { margin: 0; color: var(--text-heading); }
+        .close-sidebar-btn { background: none; border: none; font-size: 2rem; color: var(--text-secondary); cursor: pointer; line-height: 1; }
+        .sidebar-links { display: flex; flex-direction: column; padding: 20px; gap: 15px; }
+        .sidebar-links a, .sidebar-links button { text-decoration: none; color: var(--text-primary); background-color: var(--bg-primary); padding: 15px; border-radius: var(--border-radius); font-weight: 500; display: flex; align-items: center; gap: 12px; transition: var(--transition); border: none; width: 100%; text-align: left; font-size: 1rem; }
+        .sidebar-links a:hover, .sidebar-links button:hover { background-color: var(--primary-purple); color: var(--white); transform: translateX(5px); }
+        .sidebar-links .cart-indicator { position: static; margin-left: auto; background-color: var(--primary-purple); }
+        .sidebar-links a:hover .cart-indicator, .sidebar-links button:hover .cart-indicator { background-color: var(--white); color: var(--primary-purple); }
+        #sidebarLogoutBtn { background-color: rgba(244, 67, 54, 0.1); color: var(--danger); }
+        #sidebarLogoutBtn:hover { background-color: var(--danger); color: var(--white); }
+        .sidebar-toggles {
+            padding: 20px;
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* --- Logout Confirmation Modal --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); z-index: 5000; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s; }
+        .modal-overlay.show { opacity: 1; visibility: visible; }
+        .modal-content { background-color: var(--bg-secondary); padding: 30px; border-radius: var(--border-radius); box-shadow: 0 5px 25px rgba(0,0,0,0.2); width: 90%; max-width: 400px; text-align: center; transform: scale(0.9); transition: transform 0.3s ease; }
+        .modal-overlay.show .modal-content { transform: scale(1); }
+        .modal-content h3 { color: var(--text-heading); margin-bottom: 15px; font-size: 1.5rem; }
+        .modal-content p { color: var(--text-secondary); margin-bottom: 25px; font-size: 1.1rem; }
+        .modal-buttons { display: flex; justify-content: center; gap: 15px; }
+        .modal-buttons button { padding: 12px 25px; border: none; border-radius: 30px; cursor: pointer; font-weight: 600; transition: var(--transition); min-width: 120px; }
+        .modal-button-cancel { background-color: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .modal-button-cancel:hover { background-color: #e2e2e2; }
+        body.dark-mode .modal-button-cancel:hover { background-color: #444; }
+        .modal-button-confirm { background-color: var(--danger); color: var(--white); }
+        .modal-button-confirm:hover { background-color: #d32f2f; }
+        
+        /* --- Canteen Status Banner --- */
+        .status-banner { padding: 12px; text-align: center; font-weight: 500; display: none; }
+        .status-banner.closed { background-color: rgba(244, 67, 54, 0.15); color: var(--danger); }
+        .status-banner small { display: block; font-size: 0.85rem; font-weight: 400; margin-top: 4px; }
+
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 992px) {
+            .header-buttons a span, .header-buttons button span { display: none; }
+            .header-buttons a, .header-buttons button { padding: 8px 12px; }
+            .header-buttons a img { margin-right: 0 !important; }
+        }
+
+        @media (max-width: 768px) {
+            .header-right-controls { display: none; }
+            .hamburger-btn { display: block; }
+            header { padding: 10px 15px; }
+            .header-left { flex-shrink: 1; min-width: 0; }
+            .logo-container img { height: 45px; width: 45px; }
+            .header-title h1 { font-size: 1.1rem; }
+            .header-toggles .toggle-label { display: none; }
+            .menu-header h1 { font-size: 2rem; }
+            .cart-section { padding: 15px; }
+            .cart-card {
+                grid-template-columns: 80px 1fr;
+                grid-template-rows: auto auto;
+                padding: 15px;
+                gap: 10px 15px;
+            }
+            .cart-image {
+                grid-row: 1 / 3;
+            }
+            .cart-controls {
+                grid-column: 2;
+                grid-row: 2;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .cart-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .cart-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="header-left">
+            <div class="logo-container">
+                <a href="/"><img src="src/logo2.jpg" alt="Vignan Logo" onerror="this.onerror=null;this.src='https://placehold.co/55/4b0082/FFFFFF?text=V';"></a>
+                <div class="header-title">
+                    <h1>Vignan University</h1>
+                    <small>Canteen Menu & Cart</small>
+                </div>
+            </div>
+        </div>
+        <div class="header-right-controls">
+            <div class="header-toggles">
+                <div class="toggle-container">
+                    <label for="themeToggle" class="toggle-label">Dark Mode</label>
+                    <label class="switch">
+                        <input type="checkbox" id="themeToggle" class="theme-toggle-input">
+                        <span class="slider theme-toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-container">
+                    <label for="vegToggle" class="toggle-label">Veg Only</label>
+                    <label class="switch">
+                        <input type="checkbox" id="vegToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="header-buttons" id="headerButtons">
+                <button><i class="fas fa-spinner fa-spin"></i></button>
+            </div>
+        </div>
+        <button id="hamburgerBtn" class="hamburger-btn"><i class="fas fa-bars"></i></button>
+    </header>
+
+    <!-- Sidebar Navigation for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Navigation</h3>
+            <button id="closeSidebarBtn" class="close-sidebar-btn">&times;</button>
+        </div>
+        <div class="sidebar-links" id="sidebarLinks">
+            <button><i class="fas fa-spinner fa-spin"></i> Loading...</button>
+        </div>
+        <div class="sidebar-toggles">
+             <div class="toggle-container">
+                <label for="sidebarThemeToggle" class="toggle-label">Dark Mode</label>
+                <label class="switch">
+                    <input type="checkbox" id="sidebarThemeToggle" class="theme-toggle-input">
+                    <span class="slider theme-toggle-slider"></span>
+                </label>
+            </div>
+            <div class="toggle-container">
+                <label for="sidebarVegToggle" class="toggle-label">Veg Only</label>
+                <label class="switch">
+                    <input type="checkbox" id="sidebarVegToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <div id="canteenStatusBanner" class="status-banner"></div>
+
+    <div class="container">
+        <div class="status-message" id="statusMessage"></div>
+
+        <div class="coupon-storage" id="couponStorage">
+            <h3><i class="fas fa-tags"></i> Your Active Coupons</h3>
+            <div class="coupon-list" id="couponList"></div>
+        </div>
+
+        <div class="view-toggle">
+            <button id="menuViewBtn" class="view-toggle-btn active"><i class="fas fa-utensils"></i> Menu</button>
+            <button id="cartViewBtn" class="view-toggle-btn"><i class="fas fa-shopping-cart"></i> View Cart</button>
+        </div>
+        
+        <div id="menuSection">
+            <div class="menu-header">
+                <h1>Our Delicious Menu</h1>
+            </div>
+            <div class="menu-categories"></div>
+            <div class="menu-items-container" id="menuItemsContainer"></div>
+        </div>
+        
+        <div id="cartSection" style="display:none;">
+            <div class="cart-section">
+                <h2 class="section-title">Your Shopping Cart</h2>
+                <div id="cartContent">
+                    <div class="empty-cart" id="emptyCart">
+                        <i class="fas fa-shopping-cart" style="font-size: 4rem; color: #ccc;"></i>
+                        <h2>Your cart is empty</h2>
+                        <p>Looks like you haven't added anything to your cart yet.</p>
+                    </div>
+                    <div class="cart-grid" id="cartItems"></div>
+                    <div class="cart-summary" id="cartSummary">
+                         <div class="summary-row">
+                            <div class="coupon-input-container">
+                                <input type="text" id="couponCodeInput" placeholder="Enter Coupon Code">
+                                <button id="applyCouponBtn">Apply</button>
+                            </div>
+                         </div>
+                        <div class="summary-row">
+                            <div>Subtotal</div>
+                            <div class="item-price" id="subtotal">₹0.00</div>
+                        </div>
+                        <div class="summary-row" id="discountRow">
+                            <div>Discount</div>
+                            <div class="item-price" id="discountAmount">- ₹0.00</div>
+                        </div>
+                        <div class="summary-row total-row">
+                            <div>Total Amount</div>
+                            <div class="item-price" id="total">₹0.00</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cart-actions" id="cartActions">
+                    <button class="cart-btn continue-shopping" id="continueShoppingBtn"><i class="fas fa-arrow-left"></i> Continue Shopping</button>
+                    <button class="cart-btn checkout-btn" id="checkoutBtn">Proceed to Checkout <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-content">
+            <h3>Confirm Logout</h3>
+            <p>Are you sure you want to log out?</p>
+            <div class="modal-buttons">
+                <button id="cancelLogoutBtn" class="modal-button-cancel">Cancel</button>
+                <button id="confirmLogoutBtn" class="modal-button-confirm">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- DOM Elements ---
+        const getEl = (id) => document.getElementById(id);
+        const menuSection = getEl('menuSection'), cartSection = getEl('cartSection');
+        const menuViewBtn = getEl('menuViewBtn'), cartViewBtn = getEl('cartViewBtn');
+        const menuItemsContainer = getEl('menuItemsContainer');
+        const cartItemsContainer = getEl('cartItems');
+        const emptyCartElement = getEl('emptyCart');
+        const cartContent = getEl('cartContent');
+        const cartSummaryElement = getEl('cartSummary');
+        const cartActionsElement = getEl('cartActions');
+        const subtotalElement = getEl('subtotal');
+        const discountRow = getEl('discountRow'), discountAmountEl = getEl('discountAmount');
+        const totalElement = getEl('total');
+        const checkoutBtn = getEl('checkoutBtn'), continueShoppingBtn = getEl('continueShoppingBtn');
+        const statusMessage = getEl('statusMessage');
+        const couponStorage = getEl('couponStorage'), couponList = getEl('couponList');
+        const applyCouponBtn = getEl('applyCouponBtn'), couponCodeInput = getEl('couponCodeInput');
+        
+        // --- Toggle Elements ---
+        const vegToggle = getEl('vegToggle');
+        const themeToggle = getEl('themeToggle');
+        const sidebarVegToggle = getEl('sidebarVegToggle');
+        const sidebarThemeToggle = getEl('sidebarThemeToggle');
+
+        // --- Sidebar Elements ---
+        const hamburgerBtn = getEl('hamburgerBtn');
+        const sidebar = getEl('sidebar');
+        const sidebarOverlay = getEl('sidebarOverlay');
+        const closeSidebarBtn = getEl('closeSidebarBtn');
+        
+        // --- Modal Elements ---
+        const logoutModal = getEl('logoutModal');
+        const cancelLogoutBtn = getEl('cancelLogoutBtn');
+        const confirmLogoutBtn = getEl('confirmLogoutBtn');
+        
+        // --- Canteen Status ---
+        const canteenStatusBanner = getEl('canteenStatusBanner');
+
+        let allMenuItems = []; // This will hold the currently displayed menu items (full or veg-only)
+        let completeMenuForCategories = []; // This holds the full menu just for building category buttons once
+        let isCanteenOpen = true; // Default state, updated on load
+
+        // --- Theme Management ---
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeToggle.checked = true;
+                sidebarThemeToggle.checked = true;
+            } else {
+                document.body.classList.remove('dark-mode');
+                themeToggle.checked = false;
+                sidebarThemeToggle.checked = false;
+            }
+        };
+
+        const toggleTheme = () => {
+            const currentTheme = localStorage.getItem('theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        };
+
+        const loadTheme = () => {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else if (prefersDark) {
+                applyTheme('dark');
+            } else {
+                applyTheme('light');
+            }
+        };
+
+
+        // --- Core Functions ---
+        const apiCall = async (url, options = {}) => {
+            try {
+                const absoluteUrl = new URL(url, window.location.origin).href;
+                // Ensure session cookies are sent for same-origin authenticated requests
+                const fetchOptions = Object.assign({ credentials: 'same-origin' }, options);
+                const response = await fetch(absoluteUrl, fetchOptions);
+                if (response.status === 401) {
+                    showStatusMessage('Please login to continue.', 'error');
+                    setTimeout(() => window.location.href = '/login', 2000);
+                    return null;
+                }
+                return response;
+            } catch (error) {
+                showStatusMessage('Network error. Please check your connection.', 'error');
+                console.error('API Call failed:', error);
+                return null;
+            }
+        };
+
+        const fetchCanteenStatus = async () => {
+            try {
+                // Using the more detailed public status API
+                const response = await apiCall('/api/public/canteen-status');
+                if (response && response.ok) {
+                    const data = await response.json();
+                    isCanteenOpen = data.isOpen;
+                    if (!isCanteenOpen) {
+                        canteenStatusBanner.innerHTML = `<span>The canteen is currently closed.</span><small>Order hours are ${data.schedule.startTime} to ${data.schedule.endTime}. Checkout is disabled.</small>`;
+                        canteenStatusBanner.className = 'status-banner closed';
+                        canteenStatusBanner.style.display = 'block';
+                    } else {
+                        canteenStatusBanner.className = 'status-banner'; // Hide if open
+                        canteenStatusBanner.style.display = 'none';
+                    }
+                }
+            } catch (error) {
+                console.error('Could not fetch canteen status:', error);
+                isCanteenOpen = true; // Fail safe to open
+            }
+        };
+        
+        const fetchMenuItems = async (vegOnly = false) => {
+            const url = vegOnly ? '/api/menu-items?diet=veg' : '/api/menu-items';
+            const response = await apiCall(url);
+            if (response) {
+                if (response.ok) return response.json();
+
+                // Try to read error message from server and show it
+                try {
+                    const err = await response.json();
+                    showStatusMessage(err.message || 'Could not load menu. Please try again later.', 'error');
+                } catch (e) {
+                    showStatusMessage('Could not load menu. Please try again later.', 'error');
+                }
+
+                // Attempt a graceful fallback: fetch specials + recommended items
+                try {
+                    const [specialsResp, recResp] = await Promise.all([
+                        apiCall('/api/public/specials'),
+                        apiCall('/api/public/recommended-items')
+                    ]);
+
+                    let specials = [];
+                    let recs = [];
+                    if (specialsResp && specialsResp.ok) specials = await specialsResp.json();
+                    if (recResp && recResp.ok) recs = await recResp.json();
+
+                    const merged = [...specials, ...recs];
+                    if (merged.length > 0) return merged;
+                } catch (fallbackErr) {
+                    console.warn('Menu fallback failed:', fallbackErr);
+                }
+            }
+
+            showStatusMessage('Could not load menu. Please try again later.', 'error');
+            return [];
+        };
+        
+        const fetchCart = async () => {
+            const response = await apiCall('/api/cart');
+            if (response && response.ok) {
+                const cart = await response.json();
+                renderCart(cart);
+            }
+        };
+
+        const fetchCoupons = async () => {
+            const response = await apiCall('/api/my-coupons');
+            if (response && response.ok) {
+                const coupons = await response.json();
+                renderCoupons(coupons);
+            }
+        };
+
+        // --- Render Functions ---
+        const renderMenuItems = (category) => {
+            menuItemsContainer.innerHTML = '';
+            
+            let filteredItems = category === 'all' 
+                ? allMenuItems 
+                : allMenuItems.filter(item => item.category === category);
+            
+            filteredItems.forEach(item => {
+                const menuItemElement = document.createElement('div');
+                menuItemElement.className = 'menu-item';
+                menuItemElement.dataset.diet = item.diet;
+
+                if (!item.isAvailable) {
+                    menuItemElement.classList.add('unavailable');
+                }
+
+                // Check if the item is unavailable (isAvailable=false)
+                const isItemUnavailable = !item.isAvailable;
+
+                const controlsHTML = !isItemUnavailable ? `
+                    <div class="item-controls">
+                        <div class="quantity-control">
+                            <button type="button" class="quantity-btn minus" data-id="${item._id || item.id || item.menuId}">−</button>
+                            <input type="number" class="quantity-input" id="qty-${item._id || item.id || item.menuId}" value="1" min="1" max="10">
+                            <button type="button" class="quantity-btn plus" data-id="${item._id || item.id || item.menuId}">+</button>
+                        </div>
+                        <button class="add-to-cart-btn" data-id="${item._id || item.id || item.menuId}" data-name="${item.name}">
+                            <i class="fas fa-cart-plus"></i> Add
+                        </button>
+                    </div>` : 
+                    `<div class="item-controls">
+                        <button class="add-to-cart-btn unavailable-btn" disabled>
+                            <i class="fas fa-times-circle"></i> Unavailable
+                        </button>
+                    </div>`;
+
+                menuItemElement.innerHTML = `
+                    <div class="item-image"><img src="${item.imageUrl || 'https://placehold.co/600x400/eeeeee/cccccc?text=Food+Image'}" alt="${item.name || ''}" onerror="this.onerror=null;this.src='https://placehold.co/600x400/purple/white?text=${(item.name||'Food').replace(/ /g, '+')}';"></div>
+                    <div class="item-details">
+                        <div class="item-title">
+                            <span>${item.name}</span>
+                            <span class="item-price">₹${(Number(item.price) || 0).toFixed(2)}</span>
+                        </div>
+                        <p>${item.description || ''}</p>
+                        ${controlsHTML}
+                    </div>`;
+                menuItemsContainer.appendChild(menuItemElement);
+            });
+        };
+        
+        const renderCategories = (items) => {
+            const categories = ['all', ...new Set(items.map(item => item.category))];
+            const container = document.querySelector('.menu-categories');
+            container.innerHTML = '';
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = 'category-btn';
+                btn.dataset.category = cat;
+                btn.textContent = cat;
+                if (cat === 'all') btn.classList.add('active');
+                container.appendChild(btn);
+            });
+        };
+
+        const renderCart = (cart) => {
+            const items = cart.items || [];
+            const hasItems = items.length > 0;
+            
+            emptyCartElement.style.display = hasItems ? 'none' : 'block';
+            cartItemsContainer.style.display = hasItems ? 'grid' : 'none';
+            cartSummaryElement.style.display = hasItems ? 'block' : 'none';
+            cartActionsElement.style.display = hasItems ? 'flex' : 'none';
+
+            if (hasItems) {
+                cartItemsContainer.innerHTML = items.map(item => {
+                    if (!item.menuItem) return '';
+                    return `
+                    <div class="cart-card">
+                        <div class="cart-image"><img src="${item.menuItem.imageUrl}" alt="${item.menuItem.name}" onerror="this.onerror=null;this.src='https://placehold.co/100/purple/white?text=${item.menuItem.name.replace(' ', '+')}';"></div>
+                        <div class="cart-info">
+                            <h3>${item.menuItem.name}</h3>
+                            <p class="item-price">₹${(Number(item.menuItem.price) || 0).toFixed(2)}</p>
+                        </div>
+                        <div class="cart-controls">
+                            <div class="quantity-control">
+                                <button class="quantity-btn minus" data-id="${item.menuItem._id || item.menuItem.id || item.menuItem.menuId}">−</button>
+                                <input type="number" class="quantity-input" value="${item.quantity}" data-id="${item.menuItem._id || item.menuItem.id || item.menuItem.menuId}" min="1" max="10">
+                                <button class="quantity-btn plus" data-id="${item.menuItem._id || item.menuItem.id || item.menuItem.menuId}">+</button>
+                            </div>
+                            <button class="remove-btn" data-id="${item.menuItem._id || item.menuItem.id || item.menuItem.menuId}"><i class="fas fa-trash"></i> Remove</button>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            updateCartTotals(cart);
+
+            const checkoutBtn = getEl('checkoutBtn');
+            if (!isCanteenOpen || !hasItems) {
+                checkoutBtn.classList.add('disabled');
+                checkoutBtn.disabled = true;
+                if (!isCanteenOpen) {
+                    checkoutBtn.innerHTML = '<i class="fas fa-lock"></i> Canteen Closed';
+                } else {
+                    checkoutBtn.innerHTML = 'Proceed to Checkout <i class="fas fa-arrow-right"></i>';
+                }
+            } else {
+                checkoutBtn.classList.remove('disabled');
+                checkoutBtn.disabled = false;
+                checkoutBtn.innerHTML = 'Proceed to Checkout <i class="fas fa-arrow-right"></i>';
+            }
+        };
+
+        const renderCoupons = (coupons) => {
+             if (coupons && coupons.length > 0) {
+                 couponStorage.style.display = 'block';
+                 couponList.innerHTML = coupons.map(coupon => `
+                     <div class="coupon-item">
+                            <strong>${coupon.name}</strong>
+                            <p>Code: <span class="coupon-code-storage">${coupon.code}</span></p>
+                            <small>Expires: ${new Date(coupon.expiry).toLocaleDateString()}</small>
+                     </div>`
+                 ).join('');
+             } else {
+                 couponStorage.style.display = 'none';
+             }
+        };
+
+        const updateCartTotals = (cart) => {
+            const items = cart.items || [];
+            const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
+
+            document.querySelectorAll('.cart-indicator').forEach(el => {
+                el.textContent = totalQuantity;
+            });
+            
+            subtotalElement.textContent = `₹${(cart.totalAmount || 0).toFixed(2)}`;
+            
+            if (cart.discountAmount > 0) {
+                discountAmountEl.textContent = `- ₹${cart.discountAmount.toFixed(2)}`;
+                discountRow.style.display = 'flex';
+            } else {
+                discountRow.style.display = 'none';
+            }
+
+            totalElement.textContent = `₹${(cart.finalAmount || 0).toFixed(2)}`;
+        };
+        
+        const showStatusMessage = (message, type) => {
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message ${type}`;
+            statusMessage.style.display = 'block';
+            window.scrollTo(0, 0);
+            setTimeout(() => statusMessage.style.display = 'none', 4000);
+        };
+        
+        const updateHeader = async () => {
+            const response = await apiCall('/api/session');
+            const session = (response && response.ok) ? await response.json() : { loggedIn: false };
+            const headerButtons = getEl('headerButtons');
+            const sidebarLinks = getEl('sidebarLinks');
+            
+            let desktopButtonsHTML = '';
+            let mobileLinksHTML = '';
+
+            const cartButtonDesktop = `
+                <button id="cartButton" style="position: relative;">
+                    <span style="position: relative; display: inline-block;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-indicator">0</span>
+                    </span> <span>Cart</span>
+                </button>`;
+            
+            const cartButtonMobile = `
+                <button id="sidebarCartButton">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-indicator">0</span>
+                </button>`;
+
+            if (session.loggedIn) {
+                const profilePicUrl = session.profilePicture || `https://placehold.co/40x40/6a0dad/FFFFFF?text=${session.fullName.charAt(0)}`;
+                
+                desktopButtonsHTML = `
+                    <a href="/index"><button><i class="fas fa-home"></i> <span>Home</span></button></a>
+                    <a href="/orders"><button><i class="fas fa-receipt"></i> <span>My Orders</span></button></a>
+                    ${cartButtonDesktop}
+                    <a href="/profile">
+                        <button>
+                            <img src="${profilePicUrl}" alt="Profile" style="width: 24px; height: 24px; border-radius: 50%; margin-right: 8px; object-fit: cover;">
+                            <span>${session.fullName.split(' ')[0]}</span>
+                        </button>
+                    </a>
+                    <button id="logoutBtn"><i class="fas fa-sign-out-alt"></i></button>`;
+
+                mobileLinksHTML = `
+                    <a href="/index"><i class="fas fa-home"></i> <span>Home</span></a>
+                    <a href="/orders"><i class="fas fa-receipt"></i> <span>My Orders</span></a>
+                    <a href="/profile"><i class="fas fa-user"></i> <span>Profile (${session.fullName.split(' ')[0]})</span></a>
+                    ${cartButtonMobile}
+                    <button id="sidebarLogoutBtn"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></button>`;
+
+            } else {
+                desktopButtonsHTML = `${cartButtonDesktop} <a href="/login"><button><i class="fas fa-sign-in-alt"></i> <span>Login</span></button></a>`;
+                mobileLinksHTML = `${cartButtonMobile} <a href="/login"><i class="fas fa-sign-in-alt"></i> <span>Login</span></a>`;
+            }
+            
+            headerButtons.innerHTML = desktopButtonsHTML;
+            sidebarLinks.innerHTML = mobileLinksHTML;
+
+            attachHeaderListeners(session.loggedIn);
+        };
+
+        const attachHeaderListeners = (isLoggedIn) => {
+            getEl('cartButton').addEventListener('click', showCartView);
+            getEl('sidebarCartButton').addEventListener('click', () => {
+                closeSidebar();
+                showCartView();
+            });
+
+            const logoutAction = () => {
+                logoutModal.classList.add('show');
+            };
+
+            if (isLoggedIn) {
+                getEl('logoutBtn').addEventListener('click', logoutAction);
+                getEl('sidebarLogoutBtn').addEventListener('click', logoutAction);
+            }
+        };
+
+        // --- Event Handlers & API Calls ---
+        const handleMenuClick = async (e) => {
+            const target = e.target.closest('button');
+            if (!target) return;
+            
+            if (target.closest('.unavailable')) {
+                // Prevent all actions on unavailable items
+                showStatusMessage('This item is currently unavailable.', 'error');
+                return;
+            }
+
+            const menuItemId = target.dataset.id;
+            
+            if (target.classList.contains('add-to-cart-btn')) {
+                const input = getEl(`qty-${menuItemId}`);
+                await updateCart(menuItemId, parseInt(input.value), target.dataset.name);
+            } else if (target.classList.contains('quantity-btn')) {
+                const input = getEl(`qty-${menuItemId}`);
+                let val = parseInt(input.value);
+                if(target.classList.contains('plus') && val < 10) input.value = val + 1;
+                if(target.classList.contains('minus') && val > 1) input.value = val - 1;
+            } else if (target.classList.contains('category-btn')) {
+                document.querySelector('.menu-categories .active').classList.remove('active');
+                target.classList.add('active');
+                renderMenuItems(target.dataset.category);
+            }
+        };
+
+        const handleCartClick = async (e) => {
+            const target = e.target.closest('button');
+            if (!target) return;
+            
+            const menuItemId = target.dataset.id;
+            const controlDiv = target.closest('.quantity-control');
+            
+            if (target.classList.contains('remove-btn')) {
+                await removeCartItem(menuItemId);
+            } else if (controlDiv) {
+                const input = controlDiv.querySelector('.quantity-input');
+                let newQuantity = parseInt(input.value);
+                if (target.classList.contains('plus') && newQuantity < 10) newQuantity++;
+                if (target.classList.contains('minus') && newQuantity > 0) newQuantity--;
+                input.value = newQuantity;
+                await updateCartItemQuantity(menuItemId, newQuantity);
+            }
+        };
+
+        const updateCart = async (menuItemId, quantity, itemName) => {
+            const endpoint = getEl('logoutBtn') ? '/api/cart' : '/api/session-cart'; // Use /api/session-cart for logged out flow
+            const response = await apiCall(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ menuItemId, quantity })
+            });
+            if (response && response.ok) {
+                showStatusMessage(`'${itemName}' added to cart!`, 'success');
+                renderCart(await response.json());
+            } else if (response) {
+                const result = await response.json();
+                showStatusMessage(result.message, 'error');
+            }
+        };
+
+        const updateCartItemQuantity = async (menuItemId, quantity) => {
+            const response = await apiCall('/api/cart/item', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ menuItemId, quantity })
+            });
+            if (response && response.ok) renderCart(await response.json());
+        };
+        
+        const removeCartItem = async (menuItemId) => {
+            const response = await apiCall(`/api/cart/item/${menuItemId}`, { method: 'DELETE' });
+            if (response && response.ok) {
+                showStatusMessage('Item removed from cart', 'success');
+                renderCart(await response.json());
+            }
+        };
+
+        // MODIFIED: This function now directly places the order without payment.
+        // Razorpay payment and order placement
+        const placeOrder = async () => {
+            const originalBtnHTML = checkoutBtn.innerHTML;
+            checkoutBtn.disabled = true;
+            checkoutBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing Payment...';
+            try {
+                // 1) Place the application order (creates Firestore order using session cart)
+                const placeResp = await fetch('/api/place-order', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const placeJson = await placeResp.json();
+                if (!placeResp.ok) {
+                    showStatusMessage(placeJson.message || 'Failed to place order before payment.', 'error');
+                    checkoutBtn.disabled = false;
+                    checkoutBtn.innerHTML = originalBtnHTML;
+                    return;
+                }
+
+                const orderDocId = placeJson.orderId;
+                const amount = placeJson.amount || getCartTotal(); // fallback to cart total if not returned
+
+                // 2) Create a Razorpay order on the server
+                const createResp = await fetch('/api/payment/order', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ amount: amount, currency: 'INR', receipt: `receipt_${orderDocId}` })
+                });
+                const razorOrder = await createResp.json();
+                if (!createResp.ok) {
+                    showStatusMessage(razorOrder.message || 'Failed to create payment order.', 'error');
+                    checkoutBtn.disabled = false;
+                    checkoutBtn.innerHTML = originalBtnHTML;
+                    return;
+                }
+
+                // 3) Get public Razorpay key
+                const keyResp = await fetch('/api/payment/key', { credentials: 'same-origin' });
+                const keyJson = await keyResp.json();
+                const razorKey = keyJson.key;
+
+                // 4) Open Razorpay checkout
+                const options = {
+                    key: razorKey,
+                    amount: razorOrder.amount,
+                    currency: razorOrder.currency || 'INR',
+                    name: 'Vignan Canteen',
+                    description: 'Order Payment',
+                    order_id: razorOrder.id,
+                    handler: async function (response) {
+                        // Verify payment on the server
+                        const verifyResp = await fetch('/api/payment/verify', {
+                            method: 'POST',
+                            credentials: 'same-origin',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature
+                            })
+                        });
+                        const verifyJson = await verifyResp.json();
+                        if (verifyResp.ok) {
+                            showStatusMessage('Payment successful and verified! Redirecting...', 'success');
+                            setTimeout(() => {
+                                window.location.href = '/orders';
+                            }, 2000);
+                        } else {
+                            showStatusMessage(verifyJson.message || 'Payment verification failed.', 'error');
+                        }
+                    },
+                    prefill: {
+                        name: '',
+                        email: ''
+                    },
+                    notes: { orderDocId }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.on('payment.failed', function (resp) {
+                    console.error('Razorpay payment failed', resp);
+                    showStatusMessage('Payment failed. Please try again.', 'error');
+                });
+                rzp.open();
+                checkoutBtn.innerHTML = originalBtnHTML;
+                checkoutBtn.disabled = false;
+            } catch (err) {
+                console.error('Payment flow error:', err);
+                showStatusMessage('An error occurred while initiating payment.', 'error');
+                checkoutBtn.disabled = false;
+                checkoutBtn.innerHTML = originalBtnHTML;
+            }
+        };
+        
+        // --- View Toggling ---
+        const showMenuView = () => {
+            menuSection.style.display = 'block';
+            cartSection.style.display = 'none';
+            menuViewBtn.classList.add('active');
+            cartViewBtn.classList.remove('active');
+        };
+
+        const showCartView = () => {
+            menuSection.style.display = 'none';
+            cartSection.style.display = 'block';
+            menuViewBtn.classList.remove('active');
+            cartViewBtn.classList.add('active');
+            fetchCart();
+        };
+
+        // --- Sidebar Logic ---
+        const openSidebar = () => {
+            sidebar.classList.add('open');
+            sidebarOverlay.classList.add('open');
+        };
+        const closeSidebar = () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('open');
+        };
+
+        // --- Initialization ---
+        const init = async () => {
+            loadTheme();
+            await updateHeader();
+            await fetchCanteenStatus();
+            
+            menuViewBtn.addEventListener('click', showMenuView);
+            cartViewBtn.addEventListener('click', showCartView);
+            continueShoppingBtn.addEventListener('click', showMenuView);
+            menuItemsContainer.addEventListener('click', handleMenuClick);
+            document.querySelector('.menu-categories').addEventListener('click', handleMenuClick);
+            cartItemsContainer.addEventListener('click', handleCartClick);
+            cartItemsContainer.addEventListener('change', (e) => {
+                 if (e.target.classList.contains('quantity-input')) {
+                     const menuItemId = e.target.dataset.id;
+                     let quantity = Math.max(0, Math.min(10, parseInt(e.target.value) || 0));
+                     e.target.value = quantity;
+                     updateCartItemQuantity(menuItemId, quantity);
+                 }
+            });
+            checkoutBtn.addEventListener('click', placeOrder); // MODIFIED: Event listener now calls placeOrder
+            applyCouponBtn.addEventListener('click', async () => {
+                const couponCode = couponCodeInput.value.trim();
+                if (!couponCode) return;
+                const response = await apiCall('/api/cart/apply-coupon', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ couponCode })
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    showStatusMessage('Coupon applied successfully!', 'success');
+                    renderCart(result.cart);
+                } else {
+                    showStatusMessage(result.message, 'error');
+                }
+            });
+            
+            // Sidebar event listeners
+            hamburgerBtn.addEventListener('click', openSidebar);
+            closeSidebarBtn.addEventListener('click', closeSidebar);
+            sidebarOverlay.addEventListener('click', closeSidebar);
+
+            // Veg Toggle Listeners
+            const handleVegToggle = async (isVegOnly) => {
+                vegToggle.checked = isVegOnly;
+                sidebarVegToggle.checked = isVegOnly;
+                const activeCategory = document.querySelector('.menu-categories .active').dataset.category;
+                allMenuItems = await fetchMenuItems(isVegOnly);
+                renderMenuItems(activeCategory);
+            }
+            vegToggle.addEventListener('change', () => handleVegToggle(vegToggle.checked));
+            sidebarVegToggle.addEventListener('change', () => handleVegToggle(sidebarVegToggle.checked));
+
+            // Theme Toggle Listeners
+            themeToggle.addEventListener('change', toggleTheme);
+            sidebarThemeToggle.addEventListener('change', toggleTheme);
+
+
+            // Logout Modal Logic
+            const hideLogoutModal = () => logoutModal.classList.remove('show');
+            cancelLogoutBtn.addEventListener('click', hideLogoutModal);
+            confirmLogoutBtn.addEventListener('click', async () => {
+                hideLogoutModal();
+                await apiCall('/api/logout', { method: 'POST' });
+                window.location.href = '/login';
+            });
+            logoutModal.addEventListener('click', (e) => {
+                if(e.target === logoutModal) hideLogoutModal();
+            });
+            
+            completeMenuForCategories = await fetchMenuItems(false);
+            renderCategories(completeMenuForCategories);
+            allMenuItems = completeMenuForCategories;
+            renderMenuItems('all');
+
+            fetchCart();
+            fetchCoupons();
+        };
+
+        init();
+    });
+    </script>
+</body>
+</html>
